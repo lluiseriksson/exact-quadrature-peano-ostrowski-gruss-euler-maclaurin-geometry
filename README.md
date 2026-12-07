@@ -1,7 +1,7 @@
 # Exact Quadrature, Peano-Kernel, and Ostrowski–Grüss–Euler–Maclaurin Deficit Geometry
 
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden · `editor@airr.science`)  
-**Version:** `1.0.0` (December 2026)  
+**Version:** `1.0.1` (December 2026)  
 **Licenses:** Manuscript `CC-BY-4.0` · Code & Lean 4 formalization `MIT`
 
 ---
@@ -10,11 +10,11 @@
 
 This repository contains the manuscript, standalone zero-Mathlib **Lean 4.36.0** formalization (26 substantive theorems, `0 sorry`, `-DwarningAsError=true`, core axioms only), AST-audited zero-float **SymPy** symbolic verifier, and **pytest** verification suite for:
 
-> *Exact Quadrature, Peano-Kernel, and Ostrowski–Grüss–Euler–Maclaurin Deficit Geometry: Five-Threshold Ostrowski–Bullen–Simpson Families, Bernstein-Certified Newton–Cotes and Hermite–Simpson Kernels, Sharp Even/Odd Discrete Popoviciu–Grüss Laws, Opposite-Sign Euler–Maclaurin Bernoulli Brackets, and Weighted Fejér–Bullen Refinement Chains*
+> *Exact Quadrature, Peano-Kernel, and Ostrowski–Grüss–Euler–Maclaurin Deficit Geometry: Six-Threshold Ostrowski–Bullen–Simpson Families, Bernstein-Certified Newton–Cotes and Hermite–Simpson Kernels, Sharp Even/Odd Discrete Popoviciu–Grüss Laws, Opposite-Sign Euler–Maclaurin Bernoulli Brackets, and Weighted Fejér–Bullen Refinement Chains*
 
 ### Five Main Theorems
 
-1. **Theorem 2.1 (Five-Threshold Ostrowski–Bullen–Simpson Peano Family & Iyengar Exact Deficit):**
+1. **Theorem 2.1 (Six-Threshold Ostrowski–Bullen–Simpson Peano Family & Iyengar Exact Deficit):**
    For the symmetric one-parameter quadrature family $Q_\theta(f) = \theta\frac{f(0)+f(1)}{2} + (1-\theta)f(\frac{1}{2}) - \int_0^1 f(t)\,dt$, both order-1 Peano norms $\|K_{1,\theta}\|_1 = \frac{1}{8} + \frac{1}{2}(\theta-\frac{1}{2})^2$ and $\|K_{1,\theta}\|_2^2 = \frac{1}{48} + \frac{1}{4}(\theta-\frac{1}{2})^2$ are uniquely minimized at Bullen's rule ($\theta = \frac{1}{2}$). At order 2, six canonical thresholds satisfy the strict ordering
    $$0\ (\text{Midpoint}) < \tfrac{1}{3}\ (\text{Simpson}) < \tfrac{\sqrt{2}}{4}\ (L^1\text{-opt}) < \tfrac{3}{8}\ (L^2\text{-opt}) < \tfrac{1}{2}\ (\text{Bullen}) < 1\ (\text{Trapezoid}),$$
    with exact $L^1$ hierarchy $\frac{2-\sqrt{2}}{48} < \frac{1}{81} < \frac{19}{1536} < \frac{1}{48} < \frac{1}{24} < \frac{1}{12}$ and exact $L^2$ SOS decomposition $\|K_{2,\theta}\|_2^2 = \frac{1}{5120} + \frac{1}{48}(\theta - \frac{3}{8})^2$. Paired with Iyengar's (1938) exact nonnegative integral deficit identity yielding quadratic shrinkage $(1 - s^2)$ over the trapezoid Lipschitz bound.

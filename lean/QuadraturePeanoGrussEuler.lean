@@ -4,7 +4,7 @@ Standalone Zero-Mathlib Lean 4.36.0 Formalization (26 Substantive Theorems).
 
 Machine-checked formal certificates for all five main theorems of:
   "Exact Quadrature, Peano-Kernel, and Ostrowski-Gruss-Euler-Maclaurin Deficit Geometry:
-   Five-Threshold Ostrowski-Bullen-Simpson Families, Bernstein-Certified Newton-Cotes and
+   Six-Threshold Ostrowski-Bullen-Simpson Families, Bernstein-Certified Newton-Cotes and
    Hermite-Simpson Kernels, Sharp Even/Odd Discrete Popoviciu-Gruss Laws, Opposite-Sign
    Euler-Maclaurin Bernoulli Brackets, and Weighted Fejer-Bullen Refinement Chains"
 
@@ -114,82 +114,122 @@ theorem ostrowski_order1_l1_l2_min (p q : Int) :
     omega
 
 /-- **Theorem 2** (`ostrowski_order2_sign_dichotomy`):
-    Exact cleared-denominator sign-definiteness dichotomy for the order-2 Peano kernel
-    `K_{2,θ}(t) = t*(θ - t)/2` on `t = r/d ∈ [0, 1/2]` (`0 ≤ 2r ≤ d`, `d > 0`, `θ = p/q`, `q > 0`):
-    (i) if `θ ≥ 1/2` (`q ≤ 2p`, Bullen threshold), then `K_{2,θ}(t) ≥ 0` on `[0, 1/2]`;
-    (ii) if `θ ≤ 0` (`p ≤ 0`, Midpoint threshold), then `K_{2,θ}(t) ≤ 0` on `[0, 1/2]`;
-    (iii) the signed integral `(3θ - 1)/24` vanishes iff `3p = q` (Simpson's rule `θ = 1/3`). -/
-theorem ostrowski_order2_sign_dichotomy (p q r d : Int)
-    (hq : 0 < q) (hd : 0 < d) (hr0 : 0 ≤ r) (hr1 : 2 * r ≤ d) :
-    (q ≤ 2 * p → 0 ≤ r * (p * d - q * r)) ∧
-    (p ≤ 0 → r * (p * d - q * r) ≤ 0) ∧
-    (3 * p - q = 0 ↔ 3 * p = q) := by
-  refine ⟨?_, ?_, by omega⟩
-  · intro hbul
+    Exact cleared-denominator biconditional (`iff`) sign-definiteness dichotomy for the
+    order-2 Peano kernel `K_{2,θ}(t) = t*(θ - t)/2` on `t = r/d ∈ [0, 1/2]` (`0 ≤ 2r ≤ d`, `d > 0`,
+    `θ = p/q`, `q > 0`):
+    (i) `K_{2,θ}(t) ≥ 0` for all `t ∈ [0, 1/2]` iff `θ ≥ 1/2` (`q ≤ 2p`, Bullen threshold);
+    (ii) `K_{2,θ}(t) ≤ 0` for all `t ∈ [0, 1/2]` iff `θ ≤ 0` (`p ≤ 0`, Midpoint threshold);
+    (iii) at Simpson's parameter `θ = 1/3` (`3p = q`), `K_{2,1/3}` strictly changes sign on `[0, 1/2]`
+    (positive at `t = 1/6`, negative at `t = 1/2`). -/
+theorem ostrowski_order2_sign_dichotomy (p q : Int) (hq : 0 < q) :
+    (q ≤ 2 * p ↔ ∀ r d : Int, 0 < d → 0 ≤ r → 2 * r ≤ d → 0 ≤ r * (p * d - q * r)) ∧
+    (p ≤ 0 ↔ ∀ r d : Int, 0 < d → 0 ≤ r → 2 * r ≤ d → r * (p * d - q * r) ≤ 0) ∧
+    (3 * p = q →
+      0 < (1 : Int) * (p * 6 - q * 1) ∧ (1 : Int) * (p * 2 - q * 1) < 0) := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_⟩
+  · intro hbul r d hd hr0 hr1
     have h1 : q * (2 * r) ≤ q * d := Int.mul_le_mul_of_nonneg_left hr1 (by omega)
     have h2 : q * d ≤ (2 * p) * d := Int.mul_le_mul_of_nonneg_right hbul (by omega)
     have h3 : 2 * (q * r) ≤ 2 * (p * d) := by grind
     exact Int.mul_nonneg hr0 (by omega)
-  · intro hmid
+  · intro hall
+    have h := hall 1 2 (by omega) (by omega) (by omega)
+    omega
+  · intro hmid r d hd hr0 hr1
     have h1 : p * d ≤ 0 := Int.mul_nonpos_of_nonpos_of_nonneg hmid (by omega)
     have h2 : 0 ≤ q * r := Int.mul_nonneg (by omega) hr0
     exact Int.mul_nonpos_of_nonneg_of_nonpos hr0 (by omega)
+  · intro hall
+    have h := hall 1 (2 * q) (by omega) (by omega) (by omega)
+    -- At r = 1, d = 2*q: 1 * (p * (2*q) - q * 1) ≤ 0 => 2*p*q ≤ q => p ≤ 0 (for q > 0)
+    by_cases hp : p ≤ 0
+    · exact hp
+    · have h1 : 1 ≤ p := by omega
+      have hmul : 1 * (2 * q) ≤ p * (2 * q) := Int.mul_le_mul_of_nonneg_right h1 (by omega)
+      omega
+  · intro hsimp
+    omega
+
+/-- Cleared numerator of `960 * q^2 * L^2(K_{2, p/q})^2 = 20*p^2 - 15*p*q + 3*q^2`. -/
+def k2L2Num (p q : Int) : Int :=
+  20 * p ^ 2 - 15 * p * q + 3 * q ^ 2
+
+/-- Cleared numerator of `24 * q^3 * L^1(K_{2, p/q}) = 8*p^3 - 3*p*q^2 + q^3` for `0 ≤ p/q ≤ 1/2`. -/
+def k2L1LowNum (p q : Int) : Int :=
+  8 * p ^ 3 - 3 * p * q ^ 2 + q ^ 3
+
+/-- Cleared numerator of `24 * q * L^1(K_{2, p/q}) = 3*p - q` for `1/2 ≤ p/q ≤ 1`. -/
+def k2L1HighNum (p q : Int) : Int :=
+  3 * p - q
 
 /-- **Theorem 3** (`ostrowski_order2_l2_min_three_eighths`):
-    Exact cleared-denominator SOS identity for the order-2 `L^2` Peano norm
-    `L^2(K_{2,θ})^2 = (20θ^2 - 15θ + 3)/960` at `θ = p/q`:
-    `16*(20 p^2 - 15 p q + 3 q^2) = 3 q^2 + 5*(8p - 3q)^2 ≥ 3 q^2`,
-    proving the unique exact `L^2`-optimal parameter `θ = 3/8` (`L^2(K_{2,3/8})^2 = 1/5120`),
-    strictly outperforming Simpson (`1/4320`) and Bullen (`1/1920`). -/
+    Exact cleared-denominator SOS identity for `k2L2Num p q = 960*q^2 * L^2(K_{2,p/q})^2`:
+    `16 * k2L2Num p q = 3*q^2 + 5*(8p - 3q)^2 ≥ 3*q^2`, proving the unique exact `L^2`-optimal
+    parameter `θ = 3/8` (`L^2(K_{2,3/8})^2 = 1/5120`), strictly outperforming Simpson (`1/4320`)
+    and Bullen (`1/1920`) evaluated directly via `k2L2Num`. -/
 theorem ostrowski_order2_l2_min_three_eighths (p q : Int) :
-    16 * (20 * p ^ 2 - 15 * p * q + 3 * q ^ 2) = 3 * q ^ 2 + 5 * (8 * p - 3 * q) ^ 2 ∧
-    3 * q ^ 2 ≤ 16 * (20 * p ^ 2 - 15 * p * q + 3 * q ^ 2) ∧
-    (1 : Int) * 4320 < 1 * 5120 ∧ (1 : Int) * 1920 < 1 * 4320 := by
+    16 * k2L2Num p q = 3 * q ^ 2 + 5 * (8 * p - 3 * q) ^ 2 ∧
+    3 * q ^ 2 ≤ 16 * k2L2Num p q ∧
+    k2L2Num 3 8 * (3 ^ 2) < k2L2Num 1 3 * (8 ^ 2) ∧
+    k2L2Num 1 3 * (2 ^ 2) < k2L2Num 1 2 * (3 ^ 2) := by
   have hsq : 0 ≤ (8 * p - 3 * q) ^ 2 := sq_nonneg_int (8 * p - 3 * q)
-  have hid : 16 * (20 * p ^ 2 - 15 * p * q + 3 * q ^ 2) = 3 * q ^ 2 + 5 * (8 * p - 3 * q) ^ 2 := by
-    grind
+  have hid : 16 * k2L2Num p q = 3 * q ^ 2 + 5 * (8 * p - 3 * q) ^ 2 := by
+    simp only [k2L2Num]; grind
   refine ⟨hid, by omega, by decide, by decide⟩
 
 /-- **Theorem 4** (`ostrowski_order2_l1_optimal_comparison`):
-    Exact rationalized ordering of the order-2 `L^1` Peano error constants across all six
-    canonical quadrature rules:
+    Exact rationalized ordering of the order-2 `L^1` Peano error constants evaluated directly
+    via `k2L1LowNum` and `k2L1HighNum` across all six canonical quadrature rules:
     `L^1(√2/4) = (2 - √2)/48 < L^1(1/3) = 1/81 < L^1(3/8) = 19/1536 < L^1(1/2) = 1/48 < L^1(0) = 1/24 < L^1(1) = 1/12`,
-    where `(2 - √2)/48 < 1/81 ↔ 114 < 81 √2 ↔ 114^2 < 2 * 81^2` (`12996 < 13122`). -/
+    where `(2 - √2)/48 < k2L1LowNum 1 3 / (24 * 3^3)` iff `(2*3^3 - 2*k2L1LowNum 1 3)^2 < 2 * (3^3)^2` (`114^2 < 2*81^2`). -/
 theorem ostrowski_order2_l1_optimal_comparison :
-    (114 : Int) ^ 2 < 2 * 81 ^ 2 ∧
-    (1 : Int) * 1536 < 19 * 81 ∧
-    (19 : Int) * 48 < 1 * 1536 ∧
-    (1 : Int) * 24 < 1 * 48 ∧
-    (1 : Int) * 12 < 1 * 24 := by
+    k2L1LowNum 1 3 = 8 ∧
+    k2L1LowNum 3 8 = 152 ∧
+    k2L1LowNum 1 2 = 4 ∧
+    k2L1LowNum 0 1 = 1 ∧
+    k2L1HighNum 1 1 = 2 ∧
+    (2 * (24 * 3 ^ 3) - 48 * k2L1LowNum 1 3) ^ 2 < 2 * (24 * 3 ^ 3) ^ 2 ∧
+    k2L1LowNum 1 3 * (8 ^ 3) < k2L1LowNum 3 8 * (3 ^ 3) ∧
+    k2L1LowNum 3 8 * (2 ^ 3) < k2L1LowNum 1 2 * (8 ^ 3) ∧
+    k2L1LowNum 1 2 * (1 ^ 3) < k2L1LowNum 0 1 * (2 ^ 3) ∧
+    k2L1LowNum 0 1 * 1 < k2L1HighNum 1 1 * (1 ^ 3) := by
   decide
 
-/-- **Theorem 5** (`ostrowski_five_threshold_strict_ordering`):
-    Exact strict ordering of the six canonical parameters along `[0, 1]`:
-    `0 < 1/3 < √2/4 < 3/8 < 1/2 < 1` (using exact squares `1/9 < 2/16 < 9/64` for `√2/4`). -/
-theorem ostrowski_five_threshold_strict_ordering :
+/-- **Theorem 5** (`ostrowski_six_threshold_strict_ordering`):
+    Exact strict ordering of the six canonical thresholds along `[0, 1]`:
+    `0 < 1/3 < √2/4 < 3/8 < 1/2 < 1` (using exact cleared squares `1/9 < 2/16 < 9/64`),
+    together with the exact derivative sign-change bracketing `d/dθ L^1(K_{2,θ}) = (24p^2 - 3q^2)/(24q^2)`
+    being strictly negative at Simpson `(1, 3)` and strictly positive at `L^2`-optimal `(3, 8)`. -/
+theorem ostrowski_six_threshold_strict_ordering :
     (0 : Int) < 1 ∧
-    (1 : Int) * 16 < 2 * 9 ∧
-    (2 : Int) * 64 < 9 * 16 ∧
+    (1 : Int) ^ 2 * 16 < 2 * 3 ^ 2 ∧
+    (2 : Int) * 8 ^ 2 < 3 ^ 2 * 16 ∧
     (3 : Int) * 2 < 1 * 8 ∧
-    (1 : Int) < 2 := by
+    (1 : Int) < 2 ∧
+    24 * (1 : Int) ^ 2 - 3 * 3 ^ 2 < 0 ∧
+    0 < 24 * (3 : Int) ^ 2 - 3 * 8 ^ 2 := by
   decide
 
 /-- **Theorem 6** (`iyengar_lipschitz_gap_identity`):
     Exact algebraic identity for Iyengar's (1938) Lipschitz trapezoid bound:
     for `L > 0, M > 0` and endpoint slope `|f_b - f_a| ≤ L * M`,
     `(L*M - f_a + f_b) * (L*M + f_a - f_b) = (L*M)^2 - (f_b - f_a)^2`,
-    which satisfies `0 ≤ (L*M)^2 - (f_b - f_a)^2 ≤ (L*M)^2`, establishing exact quadratic
-    shrinkage `(1 - s^2) ∈ [0, 1]` over Ostrowski's trapezoid bound `M*L/4`. -/
+    satisfying `0 < (L*M)^2` and `0 ≤ (L*M)^2 - (f_b - f_a)^2 ≤ (L*M)^2`, establishing exact
+    quadratic shrinkage `(1 - s^2) ∈ [0, 1]` over Ostrowski's trapezoid bound `M*L/4`. -/
 theorem iyengar_lipschitz_gap_identity (L M fa fb : Int)
+    (hL : 0 < L) (hM : 0 < M)
     (h1 : fb - fa ≤ L * M) (h2 : -(L * M) ≤ fb - fa) :
+    0 < (L * M) ^ 2 ∧
     (L * M - fa + fb) * (L * M + fa - fb) = (L * M) ^ 2 - (fb - fa) ^ 2 ∧
     0 ≤ (L * M) ^ 2 - (fb - fa) ^ 2 ∧
     (L * M) ^ 2 - (fb - fa) ^ 2 ≤ (L * M) ^ 2 := by
+  have hLM : 0 < L * M := Int.mul_pos hL hM
+  have hLM2 : 0 < (L * M) ^ 2 := pos_pow_int (L * M) hLM 2
   have hsq : 0 ≤ (fb - fa) ^ 2 := sq_nonneg_int (fb - fa)
   have hfac : (L * M) ^ 2 - (fb - fa) ^ 2 = (L * M - (fb - fa)) * (L * M + (fb - fa)) := by grind
   have hnn : 0 ≤ (L * M) ^ 2 - (fb - fa) ^ 2 := by
     rw [hfac]; exact Int.mul_nonneg (by omega) (by omega)
-  exact ⟨by grind, hnn, by omega⟩
+  exact ⟨hLM2, by grind, hnn, by omega⟩
 
 -- ============================================================================
 -- SECTION 3: Higher-Order Newton-Cotes & Hermite-Corrected Simpson Peano Kernel
@@ -207,55 +247,60 @@ theorem simpson_peano_k4_nonneg (p q : Int) (hp0 : 0 ≤ p) (hp1 : 2 * p ≤ q) 
 /-- **Theorem 8** (`three_eighths_peano_k4_nonneg`):
     Cleared-denominator nonnegativity of 3/8-Simpson's degree-4 Peano kernel on BOTH
     `[0, 1/3]` (`t^3*(1 - 2t)/48 ≥ 0` for `0 ≤ 3p ≤ q`) AND `[1/3, 2/3]`
-    (`t = 1/2 + u` with `u = r/d`, `|6r| ≤ d`, `d > 0`:
-    `(d^2 - 12 r^2)*(d^2 + 12 r^2) ≥ (2/3) d^4 > 0`, certifying `K_4^{3/8} ≥ 1/5184 > 0`). -/
+    (`t = 1/2 + u` with `u = r/d`, `|6r| ≤ d`:
+    `8 * d^4 ≤ 9 * ((d^2 - 12 r^2)*(d^2 + 12 r^2))`, certifying the exact sharp minimum
+    `K_4^{3/8} ≥ (8/9)/3456 = 1/3888 > 0`, attained at `u = ±1/6`). -/
 theorem three_eighths_peano_k4_nonneg (p q r d : Int)
     (hp0 : 0 ≤ p) (hp1 : 3 * p ≤ q) (hr1 : 6 * r ≤ d) (hr2 : -d ≤ 6 * r) :
     0 ≤ p ^ 3 * (q - 2 * p) ∧
-    2 * d ^ 4 ≤ 3 * ((d ^ 2 - 12 * r ^ 2) * (d ^ 2 + 12 * r ^ 2)) := by
+    8 * d ^ 4 ≤ 9 * ((d ^ 2 - 12 * r ^ 2) * (d ^ 2 + 12 * r ^ 2)) := by
   constructor
   · exact Int.mul_nonneg (pow_nonneg_int p hp0 3) (by omega)
   · have h36 : (6 * r) ^ 2 ≤ d ^ 2 := by
       have hfac : d ^ 2 - (6 * r) ^ 2 = (d - 6 * r) * (d + 6 * r) := by grind
       have hnn : 0 ≤ (d - 6 * r) * (d + 6 * r) := Int.mul_nonneg (by omega) (by omega)
       omega
-    have h12 : 3 * (12 * r ^ 2) ≤ d ^ 2 := by grind
+    have hsq36 : 0 ≤ (6 * r) ^ 2 := sq_nonneg_int (6 * r)
     have hd2 : 0 ≤ d ^ 2 := sq_nonneg_int d
-    have hr2' : 0 ≤ r ^ 2 := sq_nonneg_int r
-    have hge1 : 2 * d ^ 2 ≤ 3 * (d ^ 2 - 12 * r ^ 2) := by omega
-    have hge2 : d ^ 2 ≤ d ^ 2 + 12 * r ^ 2 := by omega
-    have hmul : (2 * d ^ 2) * d ^ 2 ≤ (3 * (d ^ 2 - 12 * r ^ 2)) * (d ^ 2 + 12 * r ^ 2) :=
-      Int.mul_le_mul hge1 hge2 hd2 (by omega)
-    have hpow : d ^ 4 = d ^ 2 * d ^ 2 := by grind
+    have hmul : (6 * r) ^ 2 * (6 * r) ^ 2 ≤ d ^ 2 * d ^ 2 :=
+      Int.mul_le_mul h36 h36 hsq36 hd2
     grind
 
 /-- **Theorem 9** (`milne_peano_k4_nonpos_bernstein`):
-    Exact homogeneous degree-4 Bernstein positivity certificate for Milne's open rule
+    Exact homogeneous barycentric degree-4 Bernstein positivity certificate for Milne's open rule
     (`-K_4^{Milne}(t)`) on `[1/4, 1/2]` via `t = (x + 2y)/(4*(x + y))` (`x, y ≥ 0`):
     `18432*(x + y)^4 * (-K_4^{Milne}(t)) = 3 x^4 + 24 x^3 y + 72 x^2 y^2 + 64 x y^3 + 16 y^4 ≥ 0`,
-    strictly positive whenever `x + y > 0` (certifying `K_4^{Milne} ≤ 0` on `[0, 1]`,
+    and strictly positive whenever `0 < x + y` (certifying `K_4^{Milne} < 0` on `[1/4, 1/2]`,
     opposite sign to Simpson and 3/8-Simpson). -/
 theorem milne_peano_k4_nonpos_bernstein (x y : Int) (hx : 0 ≤ x) (hy : 0 ≤ y) :
     3 * (x + 2 * y) ^ 4 - 32 * (x + 2 * y) ^ 3 * (x + y)
       + 96 * (x + 2 * y) ^ 2 * (x + y) ^ 2 - 96 * (x + 2 * y) * (x + y) ^ 3
       + 32 * (x + y) ^ 4
       = 3 * x ^ 4 + 24 * x ^ 3 * y + 72 * x ^ 2 * y ^ 2 + 64 * x * y ^ 3 + 16 * y ^ 4 ∧
-    0 ≤ 3 * x ^ 4 + 24 * x ^ 3 * y + 72 * x ^ 2 * y ^ 2 + 64 * x * y ^ 3 + 16 * y ^ 4 := by
-  constructor
-  · grind
-  · have t0 : 0 ≤ 3 * x ^ 4 := Int.mul_nonneg (by omega) (pow_nonneg_int x hx 4)
-    have t1 : 0 ≤ 24 * (x ^ 3 * y) := Int.mul_nonneg (by omega) (Int.mul_nonneg (pow_nonneg_int x hx 3) hy)
-    have t2 : 0 ≤ 72 * (x ^ 2 * y ^ 2) := Int.mul_nonneg (by omega) (prod_nonneg_pow x y hx hy 2 2)
-    have t3 : 0 ≤ 64 * (x * y ^ 3) := Int.mul_nonneg (by omega) (Int.mul_nonneg hx (pow_nonneg_int y hy 3))
-    have t4 : 0 ≤ 16 * y ^ 4 := Int.mul_nonneg (by omega) (pow_nonneg_int y hy 4)
+    0 ≤ 3 * x ^ 4 + 24 * x ^ 3 * y + 72 * x ^ 2 * y ^ 2 + 64 * x * y ^ 3 + 16 * y ^ 4 ∧
+    (0 < x + y →
+      0 < 3 * x ^ 4 + 24 * x ^ 3 * y + 72 * x ^ 2 * y ^ 2 + 64 * x * y ^ 3 + 16 * y ^ 4) := by
+  have t0 : 0 ≤ 3 * x ^ 4 := Int.mul_nonneg (by omega) (pow_nonneg_int x hx 4)
+  have t1 : 0 ≤ 24 * (x ^ 3 * y) := Int.mul_nonneg (by omega) (Int.mul_nonneg (pow_nonneg_int x hx 3) hy)
+  have t2 : 0 ≤ 72 * (x ^ 2 * y ^ 2) := Int.mul_nonneg (by omega) (prod_nonneg_pow x y hx hy 2 2)
+  have t3 : 0 ≤ 64 * (x * y ^ 3) := Int.mul_nonneg (by omega) (Int.mul_nonneg hx (pow_nonneg_int y hy 3))
+  have t4 : 0 ≤ 16 * y ^ 4 := Int.mul_nonneg (by omega) (pow_nonneg_int y hy 4)
+  refine ⟨by grind, by grind, ?_⟩
+  intro hpos
+  by_cases hxpos : 0 < x
+  · have hx4 : 0 < x ^ 4 := pos_pow_int x hxpos 4
+    grind
+  · have hypos : 0 < y := by omega
+    have hy4 : 0 < y ^ 4 := pos_pow_int y hypos 4
     grind
 
 /-- **Theorem 10** (`boole_peano_k6_nonneg_bernstein`):
     Exact cleared-denominator positivity of Boole's degree-6 Peano kernel `K_6^{Boole}(t)`
     on BOTH `[0, 1/4]` (`p^5*(7q - 15p) ≥ 0` for `0 ≤ 4p ≤ q`) AND `[1/4, 1/2]` via the exact
-    homogeneous degree-6 Bernstein identity (`t = (x + 2y)/(4*(x + y))`, `x, y ≥ 0`):
+    homogeneous barycentric degree-6 Bernstein identity (`t = (x + 2y)/(4*(x + y))`, `x, y ≥ 0`):
     `44236800*(x + y)^6 * K_6^{Boole}(t)
-     = 13 x^6 + 128 x^5 y + 500 x^4 y^2 + 960 x^3 y^3 + 880 x^2 y^4 + 384 x y^5 + 64 y^6 ≥ 0`. -/
+     = 13 x^6 + 128 x^5 y + 500 x^4 y^2 + 960 x^3 y^3 + 880 x^2 y^4 + 384 x y^5 + 64 y^6 ≥ 0`,
+    and strictly positive whenever `0 < x + y`. -/
 theorem boole_peano_k6_nonneg_bernstein (p q x y : Int)
     (hp0 : 0 ≤ p) (hp1 : 4 * p ≤ q) (hx : 0 ≤ x) (hy : 0 ≤ y) :
     0 ≤ p ^ 5 * (7 * q - 15 * p) ∧
@@ -266,8 +311,10 @@ theorem boole_peano_k6_nonneg_bernstein (p q x y : Int)
       = 13 * x ^ 6 + 128 * x ^ 5 * y + 500 * x ^ 4 * y ^ 2 + 960 * x ^ 3 * y ^ 3
         + 880 * x ^ 2 * y ^ 4 + 384 * x * y ^ 5 + 64 * y ^ 6 ∧
     0 ≤ 13 * x ^ 6 + 128 * x ^ 5 * y + 500 * x ^ 4 * y ^ 2 + 960 * x ^ 3 * y ^ 3
-        + 880 * x ^ 2 * y ^ 4 + 384 * x * y ^ 5 + 64 * y ^ 6 := by
-  refine ⟨Int.mul_nonneg (pow_nonneg_int p hp0 5) (by omega), by grind, ?_⟩
+        + 880 * x ^ 2 * y ^ 4 + 384 * x * y ^ 5 + 64 * y ^ 6 ∧
+    (0 < x + y →
+      0 < 13 * x ^ 6 + 128 * x ^ 5 * y + 500 * x ^ 4 * y ^ 2 + 960 * x ^ 3 * y ^ 3
+          + 880 * x ^ 2 * y ^ 4 + 384 * x * y ^ 5 + 64 * y ^ 6) := by
   have t0 : 0 ≤ 13 * x ^ 6 := Int.mul_nonneg (by omega) (pow_nonneg_int x hx 6)
   have t1 : 0 ≤ 128 * (x ^ 5 * y) := Int.mul_nonneg (by omega) (Int.mul_nonneg (pow_nonneg_int x hx 5) hy)
   have t2 : 0 ≤ 500 * (x ^ 4 * y ^ 2) := Int.mul_nonneg (by omega) (prod_nonneg_pow x y hx hy 4 2)
@@ -275,7 +322,14 @@ theorem boole_peano_k6_nonneg_bernstein (p q x y : Int)
   have t4 : 0 ≤ 880 * (x ^ 2 * y ^ 4) := Int.mul_nonneg (by omega) (prod_nonneg_pow x y hx hy 2 4)
   have t5 : 0 ≤ 384 * (x * y ^ 5) := Int.mul_nonneg (by omega) (Int.mul_nonneg hx (pow_nonneg_int y hy 5))
   have t6 : 0 ≤ 64 * y ^ 6 := Int.mul_nonneg (by omega) (pow_nonneg_int y hy 6)
-  grind
+  refine ⟨Int.mul_nonneg (pow_nonneg_int p hp0 5) (by omega), by grind, by grind, ?_⟩
+  intro hpos
+  by_cases hxpos : 0 < x
+  · have hx6 : 0 < x ^ 6 := pos_pow_int x hxpos 6
+    grind
+  · have hypos : 0 < y := by omega
+    have hy6 : 0 < y ^ 6 := pos_pow_int y hypos 6
+    grind
 
 /-- **Theorem 11** (`hermite_simpson_peano_k6_nonpos`):
     Exact SOS negativity certificate for Hermite-Corrected Simpson's degree-6 Peano kernel
@@ -320,10 +374,9 @@ theorem hermite_simpson_degree5_exactness :
     checkHermiteSimpsonDeg 3 = true ∧
     checkHermiteSimpsonDeg 4 = true ∧
     checkHermiteSimpsonDeg 5 = true ∧
-    -- Degree 6: Q_CS(x^6) - 1/7 = ((16/64 + 7)/30 - 6/60) - 1/7 = (29/120 - 1/10) - 1/7 = 17/120 - 1/7 = -1/840
-    -- Divided by 6! = 720 gives -1/604800!
-    (2 * (16 + 7 * (2 : Int) ^ 6) - 6 * (2 : Int) ^ 6) * 7 - 60 * (2 : Int) ^ 6 * 1
-      = -((60 * (2 : Int) ^ 6 * 7) / 840) ∧
+    -- Degree 6: Q_CS(x^6) - 1/7 = -1/840, cleared purely by multiplication (zero integer division):
+    840 * ((2 * (16 + 7 * (2 : Int) ^ 6) - 6 * (2 : Int) ^ 6) * 7 - 60 * (2 : Int) ^ 6 * 1)
+      = -(60 * (2 : Int) ^ 6 * 7) ∧
     (840 : Int) * 720 = 604800 := by
   decide
 
@@ -345,17 +398,33 @@ private theorem bhatia_davis_sum_exp (x : Nat → Int) (m M : Int) :
     grind
 
 /-- **Theorem 13** (`bhatia_davis_finite_deficit_identity`):
-    Full structural induction for ALL `N : Nat` and arbitrary `x : Nat → Int` (`m ≤ x_i ≤ M`),
-    proving the exact finite-N Bhatia-Davis variance-deficit identity (cleared by `N^2`):
+    Full structural induction for ALL `N : Nat` and arbitrary `x : Nat → Int`,
+    proving the exact finite-N Bhatia-Davis variance-deficit identity (cleared by `N^2`)
+    and its nonnegativity whenever `∀ i ∈ {1, ..., N}, m ≤ x i ≤ M`:
     `((N : Int)*M - S) * (S - (N : Int)*m) - ((N : Int)*∑ x_i^2 - S^2) = N * ∑ (M - x_i)*(x_i - m) ≥ 0`. -/
 theorem bhatia_davis_finite_deficit_identity (x : Nat → Int) (m M : Int) :
     ∀ N : Nat,
       ((N : Int) * M - sum1 x N) * (sum1 x N - (N : Int) * m)
           - ((N : Int) * sum1 (fun i => x i ^ 2) N - (sum1 x N) ^ 2)
-        = (N : Int) * sum1 (fun i => (M - x i) * (x i - m)) N := by
+        = (N : Int) * sum1 (fun i => (M - x i) * (x i - m)) N ∧
+      ((∀ i, 1 ≤ i → i ≤ N → m ≤ x i ∧ x i ≤ M) →
+        0 ≤ ((N : Int) * M - sum1 x N) * (sum1 x N - (N : Int) * m)
+            - ((N : Int) * sum1 (fun i => x i ^ 2) N - (sum1 x N) ^ 2)) := by
   intro N
-  rw [bhatia_davis_sum_exp x m M N]
-  grind
+  have hid : ((N : Int) * M - sum1 x N) * (sum1 x N - (N : Int) * m)
+      - ((N : Int) * sum1 (fun i => x i ^ 2) N - (sum1 x N) ^ 2)
+      = (N : Int) * sum1 (fun i => (M - x i) * (x i - m)) N := by
+    rw [bhatia_davis_sum_exp x m M N]
+    grind
+  refine ⟨hid, ?_⟩
+  intro hb
+  rw [hid]
+  have hsum_nn : 0 ≤ sum1 (fun i => (M - x i) * (x i - m)) N := by
+    rw [← sum1_zero N]
+    exact sum1_le N (fun i hi1 hiN => by
+      have hbi := hb i hi1 hiN
+      exact Int.mul_nonneg (by omega) (by omega))
+  exact Int.mul_nonneg (by omega) hsum_nn
 
 private theorem lagrange_inner_cov (u v : Nat → Int) (a b : Int) :
     ∀ n : Nat,
@@ -803,17 +872,48 @@ theorem bernoulli_midpoint_kernels_positive_w (p q : Int) (hp0 : 0 ≤ p) (hpq :
   · exact Int.mul_nonneg hD (by omega)
   · exact Int.mul_nonneg hD (by omega)
 
+/-- Exact even Bernoulli numbers `B_{2k}` as `(numerator, denominator)` for `k = 1..5`. -/
+def bernEven (k : Nat) : Int × Int :=
+  match k with
+  | 1 => (1, 6)
+  | 2 => (-1, 30)
+  | 3 => (1, 42)
+  | 4 => (-1, 30)
+  | 5 => (5, 66)
+  | _ => (0, 1)
+
+/-- Exact midpoint Bernoulli values `B_{2k}(1/2)` as `(numerator, denominator)` for `k = 1..5`. -/
+def bernMid (k : Nat) : Int × Int :=
+  match k with
+  | 1 => (-1, 12)
+  | 2 => (7, 240)
+  | 3 => (-31, 1344)
+  | 4 => (127, 3840)
+  | 5 => (-2555, 33792)
+  | _ => (0, 1)
+
+/-- Check cleared multiplication-theorem identity `2^(2k-1) * B_{2k}(1/2) = -(2^(2k-1) - 1) * B_{2k}`
+    with explicit nonzero denominator guards. -/
+def checkBernMidRatio (k : Nat) : Bool :=
+  let b0 := bernEven k
+  let bh := bernMid k
+  let p2 : Int := (2 : Int) ^ (2 * k - 1)
+  (b0.2 > 0) && (bh.2 > 0) && (p2 * bh.1 * b0.2 == -(p2 - 1) * b0.1 * bh.2)
+
 /-- **Theorem 21** (`euler_maclaurin_midpoint_trapezoid_ratio`):
-    Exact Euler-Maclaurin midpoint-to-trapezoid contraction law `|B_{2k}(1/2) / B_{2k}| = 1 - 2^{1 - 2k} < 1`
-    for ALL `k ≥ 1`, together with exact rational ratios `-1/2, -7/8, -31/32, -127/128, -511/512`
-    at `k = 1, 2, 3, 4, 5` (cleared denominators against `B_{2k}` = `1/6, -1/30, 1/42, -1/30, 5/66`). -/
+    Universal all-`k ≥ 1` strict contraction `0 < 2^{2k-1} - 1 < 2^{2k-1}` (certifying
+    `|B_{2k}(1/2) / B_{2k}| = 1 - 2^{1 - 2k} ∈ (0, 1)` from the Bernoulli multiplication
+    theorem `2^{2k-1} B_{2k}(1/2) = -(2^{2k-1} - 1) B_{2k}`), together with direct exact
+    cleared-denominator verification of `2^{2k-1} B_{2k}(1/2) = -(2^{2k-1} - 1) B_{2k}`
+    against `B_{2k} ∈ {1/6, -1/30, 1/42, -1/30, 5/66}` and
+    `B_{2k}(1/2) ∈ {-1/12, 7/240, -31/1344, 127/3840, -2555/33792}` for `k = 1..5`. -/
 theorem euler_maclaurin_midpoint_trapezoid_ratio (k : Nat) (hk : 1 ≤ k) :
     0 < (2 : Int) ^ (2 * k - 1) - 1 ∧
     (2 : Int) ^ (2 * k - 1) - 1 < (2 : Int) ^ (2 * k - 1) ∧
-    ((2 : Int) ^ 1 - 1 = 1 ∧ (2 : Int) ^ 3 - 1 = 7 ∧ (2 : Int) ^ 5 - 1 = 31 ∧
-     (2 : Int) ^ 7 - 1 = 127 ∧ (2 : Int) ^ 9 - 1 = 511) := by
+    (checkBernMidRatio 1 = true ∧ checkBernMidRatio 2 = true ∧
+     checkBernMidRatio 3 = true ∧ checkBernMidRatio 4 = true ∧
+     checkBernMidRatio 5 = true) := by
   have hpow : 2 ≤ (2 : Int) ^ (2 * k - 1) := by
-    have hge1 : 1 ≤ 2 * k - 1 := by omega
     have hsplit : 2 * k - 1 = (2 * k - 2) + 1 := by omega
     rw [hsplit]
     have hp : 1 ≤ (2 : Int) ^ (2 * k - 2) := by
@@ -824,42 +924,59 @@ theorem euler_maclaurin_midpoint_trapezoid_ratio (k : Nat) (hk : 1 ≤ k) :
   refine ⟨by omega, by omega, by decide⟩
 
 /-- **Theorem 22** (`bernoulli_kernel_envelope_bounds`):
-    Exact sharp envelope bounds on `[0, 1]` (`0 ≤ 4*W ≤ q^2`, `0 ≤ D ≤ q^2`) for the
-    trapezoid and midpoint Bernoulli kernels through order `2k = 8`:
-    `0 ≤ -(B_2(t)-B_2) ≤ 1/4`, `0 ≤ B_4(t)-B_4 ≤ 1/16`, `0 ≤ -(B_6(t)-B_6) ≤ 3/64`,
-    `0 ≤ B_8(t)-B_8 ≤ 51/768`, with exact equality at `t = 1/2` (`2p = q`). -/
+    Exact complementary sharp envelope bounds on `[0, 1]` (`W = p*(q - p)`, `D = (q - 2p)^2`)
+    for BOTH the trapezoid kernels `(-1)^k (B_{2k}(t) - B_{2k})` AND the half-period shifted
+    midpoint kernels `(-1)^{k-1} (B_{2k}(u) - B_{2k}(1/2))` through order `2k = 8`, proving
+    exact upper bounds `1/4, 1/16, 3/64, 17/256` (= `51/768`) via the complementary amplitude
+    identities `D + 4W = q^2`, `D*(4W+q^2) + 16W^2 = q^4`,
+    `D*(16W^2+12Wq^2+3q^4) + 32W^2*(2W+q^2) = 3q^6`, and
+    `D*(192W^3+304W^2q^2+204Wq^4+51q^6) + 256W^2*(3W^2+4Wq^2+2q^4) = 51q^8`. -/
 theorem bernoulli_kernel_envelope_bounds (p q : Int) (hp0 : 0 ≤ p) (hpq : p ≤ q) :
     let W := p * (q - p);
+    let D := (q - 2 * p) ^ 2;
+    D + 4 * W = q ^ 2 ∧
+    D * (4 * W + q ^ 2) + 16 * W ^ 2 = q ^ 4 ∧
+    D * (16 * W ^ 2 + 12 * W * q ^ 2 + 3 * q ^ 4) + 32 * W ^ 2 * (2 * W + q ^ 2) = 3 * q ^ 6 ∧
+    D * (192 * W ^ 3 + 304 * W ^ 2 * q ^ 2 + 204 * W * q ^ 4 + 51 * q ^ 6)
+      + 256 * W ^ 2 * (3 * W ^ 2 + 4 * W * q ^ 2 + 2 * q ^ 4) = 51 * q ^ 8 ∧
     4 * W ≤ q ^ 2 ∧
     16 * W ^ 2 ≤ q ^ 4 ∧
     32 * (W ^ 2 * (2 * W + q ^ 2)) ≤ 3 * q ^ 6 ∧
-    256 * (W ^ 2 * (3 * W ^ 2 + 4 * W * q ^ 2 + 2 * q ^ 4)) ≤ 51 * q ^ 8 := by
+    256 * (W ^ 2 * (3 * W ^ 2 + 4 * W * q ^ 2 + 2 * q ^ 4)) ≤ 51 * q ^ 8 ∧
+    D ≤ q ^ 2 ∧
+    D * (4 * W + q ^ 2) ≤ q ^ 4 ∧
+    D * (16 * W ^ 2 + 12 * W * q ^ 2 + 3 * q ^ 4) ≤ 3 * q ^ 6 ∧
+    D * (192 * W ^ 3 + 304 * W ^ 2 * q ^ 2 + 204 * W * q ^ 4 + 51 * q ^ 6) ≤ 51 * q ^ 8 := by
   dsimp only
-  have hW : 0 ≤ p * (q - p) := Int.mul_nonneg hp0 (by omega)
-  have hD : 0 ≤ (q - 2 * p) ^ 2 := sq_nonneg_int _
-  have h4W : 4 * (p * (q - p)) ≤ q ^ 2 := by grind
+  have htrap := bernoulli_trapezoid_kernels_positive_w p q hp0 hpq
+  have hmid := bernoulli_midpoint_kernels_positive_w p q hp0 hpq
+  have hW : 0 ≤ p * (q - p) := htrap.2.2.2.2.1
   have hW2 : 0 ≤ (p * (q - p)) ^ 2 := sq_nonneg_int _
-  have hq2 : 0 ≤ q ^ 2 := sq_nonneg_int q
-  have hq4 : 0 ≤ q ^ 4 := by
-    have : q ^ 4 = (q ^ 2) ^ 2 := by grind
-    rw [this]; exact sq_nonneg_int _
-  have h16W2 : 16 * (p * (q - p)) ^ 2 ≤ q ^ 4 := by
-    have hmul := Int.mul_le_mul h4W h4W (by omega) hq2
-    grind
-  refine ⟨h4W, h16W2, ?_, ?_⟩
-  · have hlin : 2 * (2 * (p * (q - p)) + q ^ 2) ≤ 3 * q ^ 2 := by omega
-    have hmul := Int.mul_le_mul h16W2 hlin (by omega) (by omega)
-    grind
-  · have h4Wq2_nn : 0 ≤ 4 * (p * (q - p)) * q ^ 2 := by
-      have : 4 * (p * (q - p)) * q ^ 2 = 4 * (p * (q - p) * q ^ 2) := by grind
-      rw [this]; exact Int.mul_nonneg (by omega) (Int.mul_nonneg hW hq2)
-    have h64 : 16 * (3 * (p * (q - p)) ^ 2 + 4 * (p * (q - p)) * q ^ 2 + 2 * q ^ 4) ≤ 51 * q ^ 4 := by
-      have h4Wq2 : 4 * (p * (q - p)) * q ^ 2 ≤ q ^ 4 := by
-        have hm := Int.mul_le_mul_of_nonneg_right h4W hq2
-        grind
-      grind
-    have hmul := Int.mul_le_mul h16W2 h64 (by omega) (by omega)
-    grind
+  have hD : 0 ≤ (q - 2 * p) ^ 2 := sq_nonneg_int _
+  have hT6 : 0 ≤ (p * (q - p)) ^ 2 * (2 * (p * (q - p)) + q ^ 2) := htrap.2.2.2.2.2.1
+  have hT8 : 0 ≤ (p * (q - p)) ^ 2 * (3 * (p * (q - p)) ^ 2 + 4 * (p * (q - p)) * q ^ 2 + 2 * q ^ 4) :=
+    htrap.2.2.2.2.2.2
+  have hM4 : 0 ≤ (q - 2 * p) ^ 2 * (4 * (p * (q - p)) + q ^ 2) := hmid.2.2.2.2.1
+  have hM6 : 0 ≤ (q - 2 * p) ^ 2 * (16 * (p * (q - p)) ^ 2 + 12 * (p * (q - p)) * q ^ 2 + 3 * q ^ 4) :=
+    hmid.2.2.2.2.2.1
+  have hM8 : 0 ≤ (q - 2 * p) ^ 2 * (192 * (p * (q - p)) ^ 3 + 304 * (p * (q - p)) ^ 2 * q ^ 2
+      + 204 * (p * (q - p)) * q ^ 4 + 51 * q ^ 6) := hmid.2.2.2.2.2.2
+  have id2 : (q - 2 * p) ^ 2 + 4 * (p * (q - p)) = q ^ 2 := by grind
+  have id4 : (q - 2 * p) ^ 2 * (4 * (p * (q - p)) + q ^ 2) + 16 * (p * (q - p)) ^ 2 = q ^ 4 := by grind
+  have id6 : (q - 2 * p) ^ 2 * (16 * (p * (q - p)) ^ 2 + 12 * (p * (q - p)) * q ^ 2 + 3 * q ^ 4)
+      + 32 * (p * (q - p)) ^ 2 * (2 * (p * (q - p)) + q ^ 2) = 3 * q ^ 6 := by grind
+  have id8 : (q - 2 * p) ^ 2 * (192 * (p * (q - p)) ^ 3 + 304 * (p * (q - p)) ^ 2 * q ^ 2
+      + 204 * (p * (q - p)) * q ^ 4 + 51 * q ^ 6)
+      + 256 * (p * (q - p)) ^ 2 * (3 * (p * (q - p)) ^ 2 + 4 * (p * (q - p)) * q ^ 2 + 2 * q ^ 4)
+      = 51 * q ^ 8 := by grind
+  have h32T6 : 0 ≤ 32 * ((p * (q - p)) ^ 2 * (2 * (p * (q - p)) + q ^ 2)) := Int.mul_nonneg (by omega) hT6
+  have h256T8 : 0 ≤ 256 * ((p * (q - p)) ^ 2 * (3 * (p * (q - p)) ^ 2 + 4 * (p * (q - p)) * q ^ 2 + 2 * q ^ 4)) :=
+    Int.mul_nonneg (by omega) hT8
+  have hassoc6 : 32 * (p * (q - p)) ^ 2 * (2 * (p * (q - p)) + q ^ 2)
+      = 32 * ((p * (q - p)) ^ 2 * (2 * (p * (q - p)) + q ^ 2)) := by grind
+  have hassoc8 : 256 * (p * (q - p)) ^ 2 * (3 * (p * (q - p)) ^ 2 + 4 * (p * (q - p)) * q ^ 2 + 2 * q ^ 4)
+      = 256 * ((p * (q - p)) ^ 2 * (3 * (p * (q - p)) ^ 2 + 4 * (p * (q - p)) * q ^ 2 + 2 * q ^ 4)) := by grind
+  refine ⟨id2, id4, id6, id8, by omega, by omega, by omega, by omega, by omega, by omega, by omega, by omega⟩
 
 -- ============================================================================
 -- SECTION 6: Weighted Hermite-Hadamard-Fejer-Bullen & 4-Point Refinement Chains
@@ -919,11 +1036,12 @@ theorem fejer_beta33_bullen_bernstein_nonneg (x y p q : Int)
 /-- **Theorem 25** (`four_point_refinement_chain_partition`):
     Exact rational partition of the 4-point refinement chain `M ≤ I ≤ S ≤ B ≤ T`
     (cleared by 6: `M6 = 6M`, `I6 = 6I`, `S6 = 4M + 2T`, `B6 = 3M + 3T`, `T6 = 6T`):
-    whenever `6*M ≤ 6*I` and `6*I ≤ 4*M + 2*T` and `M ≤ T`, we obtain
+    from `M ≤ I` and `3*I ≤ 2*M + T` alone (which imply `M ≤ T`), we obtain
     `6*M ≤ 6*I ≤ 4*M + 2*T ≤ 3*M + 3*T ≤ 6*T` with exact `1:3` partition
     `(3*M + 3*T) - (4*M + 2*T) = T - M` and `6*T - (3*M + 3*T) = 3*(T - M)`. -/
 theorem four_point_refinement_chain_partition (M I T : Int)
-    (hMT : M ≤ T) (hMI : M ≤ I) (hIS : 3 * I ≤ 2 * M + T) :
+    (hMI : M ≤ I) (hIS : 3 * I ≤ 2 * M + T) :
+    M ≤ T ∧
     6 * M ≤ 6 * I ∧
     6 * I ≤ 4 * M + 2 * T ∧
     4 * M + 2 * T ≤ 3 * M + 3 * T ∧

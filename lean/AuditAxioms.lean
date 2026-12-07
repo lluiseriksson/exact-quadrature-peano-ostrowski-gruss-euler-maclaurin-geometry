@@ -10,7 +10,7 @@ Verifies every theorem depends exclusively on Lean 4 core axioms (`propext`, `Cl
 #print axioms QuadraturePeanoGrussEuler.ostrowski_order2_sign_dichotomy
 #print axioms QuadraturePeanoGrussEuler.ostrowski_order2_l2_min_three_eighths
 #print axioms QuadraturePeanoGrussEuler.ostrowski_order2_l1_optimal_comparison
-#print axioms QuadraturePeanoGrussEuler.ostrowski_five_threshold_strict_ordering
+#print axioms QuadraturePeanoGrussEuler.ostrowski_six_threshold_strict_ordering
 #print axioms QuadraturePeanoGrussEuler.iyengar_lipschitz_gap_identity
 #print axioms QuadraturePeanoGrussEuler.simpson_peano_k4_nonneg
 #print axioms QuadraturePeanoGrussEuler.three_eighths_peano_k4_nonneg
