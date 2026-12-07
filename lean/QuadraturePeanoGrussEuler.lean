@@ -181,7 +181,8 @@ theorem ostrowski_order2_l2_min_three_eighths (p q : Int) :
     Exact rationalized ordering of the order-2 `L^1` Peano error constants evaluated directly
     via `k2L1LowNum` and `k2L1HighNum` across all six canonical quadrature rules:
     `L^1(√2/4) = (2 - √2)/48 < L^1(1/3) = 1/81 < L^1(3/8) = 19/1536 < L^1(1/2) = 1/48 < L^1(0) = 1/24 < L^1(1) = 1/12`,
-    where `(2 - √2)/48 < k2L1LowNum 1 3 / (24 * 3^3)` iff `(2*3^3 - 2*k2L1LowNum 1 3)^2 < 2 * (3^3)^2` (`114^2 < 2*81^2`). -/
+    where `(2 - √2)/48 < k2L1LowNum 1 3 / (24 * 3^3)` iff `(2*3^3 - 2*k2L1LowNum 1 3)^2 < 2 * (3^3)^2`
+    (`38^2 < 2*27^2`, equivalently `114^2 < 2*81^2`, cleared by `24` below as `912^2 < 2*648^2`). -/
 theorem ostrowski_order2_l1_optimal_comparison :
     k2L1LowNum 1 3 = 8 ∧
     k2L1LowNum 3 8 = 152 ∧
@@ -830,9 +831,11 @@ theorem bernoulli_trapezoid_kernels_positive_w (p q : Int) (hp0 : 0 ≤ p) (hpq 
 
 /-- **Theorem 20** (`bernoulli_midpoint_kernels_positive_w`):
     Exact factored opposite-sign positivity certificates in `W = p*(q - p) ≥ 0` and
-    `D = (q - 2*p)^2 ≥ 0` (`t = p/q ∈ [0, 1]`) for the Euler-Maclaurin midpoint Bernoulli
-    kernels `(-1)^{k-1} * (B_{2k}(t) - B_{2k}(1/2))` through order `2k = 8` (`k = 1, 2, 3, 4`),
-    proving strict opposite sign to the trapezoid kernels and exact two-sided `O(h^{2k})` brackets. -/
+    `D = (q - 2*p)^2 ≥ 0` (at the half-period shifted coordinate `u = {t + 1/2} = p/q ∈ [0, 1]`)
+    for the shifted Euler-Maclaurin midpoint Bernoulli kernels
+    `(-1)^{k-1} * (\bar{B}_{2k}(t - 1/2) - B_{2k}(1/2)) = (-1)^{k-1} * (B_{2k}(u) - B_{2k}(1/2))`
+    through order `2k = 8` (`k = 1, 2, 3, 4`), proving strict opposite sign to the trapezoid kernels
+    and exact two-sided `O(h^{2k})` brackets. -/
 theorem bernoulli_midpoint_kernels_positive_w (p q : Int) (hp0 : 0 ≤ p) (hpq : p ≤ q) :
     let W := p * (q - p);
     let D := (q - 2 * p) ^ 2;

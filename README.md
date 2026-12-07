@@ -1,7 +1,7 @@
 # Exact Quadrature, Peano-Kernel, and Ostrowski–Grüss–Euler–Maclaurin Deficit Geometry
 
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden · `editor@airr.science`)  
-**Version:** `1.0.1` (December 2026)  
+**Version:** `1.0.2` (December 2026)  
 **Licenses:** Manuscript `CC-BY-4.0` · Code & Lean 4 formalization `MIT`
 
 ---
@@ -24,7 +24,7 @@ This repository contains the manuscript, standalone zero-Mathlib **Lean 4.36.0**
    Exact finite-$N$ algebraic deficit identities for Bhatia–Davis, Lagrange–Cauchy–Schwarz, Čebyšev, and 1-coordinate variance vertex-convexity, yielding a complete induction proof for **all $N \ge 1$ (even and odd)** of the sharp finite-$N$ laws
    $$\operatorname{Var}(x) \le \frac{\lfloor N/2\rfloor\lceil N/2\rceil}{N^2}(M - m)^2, \qquad |\operatorname{Cov}(x, y)| \le \frac{\lfloor N/2\rfloor\lceil N/2\rceil}{N^2}(M_1 - m_1)(M_2 - m_2).$$
 4. **Theorem 5.1 (Opposite-Sign Euler–Maclaurin Bernoulli-Kernel Brackets):**
-   Through order $2k = 8$, the trapezoid kernels $(-1)^k(B_{2k}(t) - B_{2k})$ and midpoint kernels $(-1)^{k-1}(B_{2k}(t) - B_{2k}(1/2))$ factor into all-positive polynomials in $w = t(1-t) \in [0, 1/4]$ and $1 - 4w = (1-2t)^2 \ge 0$, with exact opposite-sign contraction ratio $B_{2k}(1/2)/B_{2k} = -(1 - 2^{1-2k})$ ($-\frac{1}{2}, -\frac{7}{8}, -\frac{31}{32}, -\frac{127}{128}, -\frac{511}{512}$).
+   Through order $2k = 8$, both the trapezoid kernels $(-1)^k(B_{2k}(t) - B_{2k})$ (in $w = t(1-t) \in [0, 1/4]$) and the half-period shifted periodic midpoint kernels $(-1)^{k-1}(\bar{B}_{2k}(t - 1/2) - B_{2k}(1/2)) = (-1)^{k-1}(B_{2k}(u) - B_{2k}(1/2))$ (in $u = \{t + 1/2\}$, $w_u = u(1-u) = \frac{1}{4} - \min(t, 1-t)^2 \in [0, 1/4]$ and $1 - 4w_u = 4\min(t, 1-t)^2 \ge 0$) factor into all-positive polynomials with complementary sharp amplitudes $\frac{1}{4}, \frac{1}{16}, \frac{3}{64}, \frac{17}{256}$ and exact opposite-sign contraction ratio $B_{2k}(1/2)/B_{2k} = -(1 - 2^{1-2k})$ ($-\frac{1}{2}, -\frac{7}{8}, -\frac{31}{32}, -\frac{127}{128}, -\frac{511}{512}$).
 5. **Theorem 6.1 (Weighted Hermite–Hadamard–Fejér–Bullen & 4-Point Refinement Chains):**
    Exact Bernstein positivity certificates for symmetric $\mathrm{Beta}(2,2)$ and $\mathrm{Beta}(3,3)$ weighted Fejér–Bullen Peano kernels, exact $1{:}3$ partition $M \le \int_0^1 f \le S \le B \le T$, and a full structural induction proof of the discrete convex Hermite–Hadamard–Bullen chain for all $n \ge 1$.
 

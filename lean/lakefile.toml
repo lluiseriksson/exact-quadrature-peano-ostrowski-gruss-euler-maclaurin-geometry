@@ -1,5 +1,5 @@
 name = "quadrature-peano-gruss-euler"
-version = "1.0.1"
+version = "1.0.2"
 defaultTargets = ["QuadraturePeanoGrussEuler"]
 
 [[lean_lib]]
