@@ -1,0 +1,621 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{placeins}
+\usepackage{url}
+\DeclareUrlCommand{\code}{\ttfamily\small}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\-}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!45!black,urlcolor=blue!55!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\title{\textbf{Exact Quadrature, Peano-Kernel, and Ostrowski--Gr\"uss--Euler--Maclaurin Deficit Geometry:\\
+\large Five-Threshold Ostrowski--Bullen--Simpson Families, Bernstein-Certified Newton--Cotes and Hermite--Simpson Kernels, Sharp Even/Odd Discrete Popoviciu--Gr\"uss Laws, Opposite-Sign Euler--Maclaurin Bernoulli Brackets, and Weighted Fej\'er--Bullen Refinement Chains}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop a unified algebraic and Peano-kernel deficit geometry across five classical families of quadrature, covariance, and convexity inequalities, replacing qualitative remainder estimates with exact nonnegative sum-of-squares (SOS), homogeneous Bernstein, and finite-$N$ algebraic deficit identities.
+First, for the symmetric one-parameter quadrature family $Q_\theta(f)=\theta\frac{f(0)+f(1)}{2}+(1-\theta)f(\frac{1}{2})-\int_0^1 f(t)\,dt$ ($\theta\in[0,1]$), we prove that both order-1 Peano norms $\|K_{1,\theta}\|_1=\frac{1}{8}+\frac{1}{2}(\theta-\frac{1}{2})^2$ and $\|K_{1,\theta}\|_2^2=\frac{1}{48}+\frac{1}{4}(\theta-\frac{1}{2})^2$ are uniquely minimized at Bullen's rule ($\theta=\frac{1}{2}$), whereas at order 2 six canonical thresholds satisfy the strict ordering
+\[
+0\ (\text{Midpoint}) < \tfrac{1}{3}\ (\text{Simpson}) < \tfrac{\sqrt{2}}{4}\ (L^1\text{-opt}) < \tfrac{3}{8}\ (L^2\text{-opt}) < \tfrac{1}{2}\ (\text{Bullen}) < 1\ (\text{Trapezoid}),
+\]
+with exact $L^1$ error hierarchy $\frac{2-\sqrt{2}}{48}<\frac{1}{81}<\frac{19}{1536}<\frac{1}{48}<\frac{1}{24}<\frac{1}{12}$ and exact $L^2$ decomposition $\|K_{2,\theta}\|_2^2=\frac{1}{5120}+\frac{1}{48}(\theta-\frac{3}{8})^2$; we pair this with an explicit nonnegative integral deficit identity for Iyengar's (1938) Lipschitz trapezoid bound exhibiting quadratic slope shrinkage $(1-s^2)$.
+Second, we establish exact sign-definiteness certificates for five higher-order Peano kernels: Simpson ($r=4$, $\int K_4=\frac{1}{2880}$), $3/8$-Simpson ($r=4$, $\int K_4=\frac{1}{6480}$), Milne's open rule ($r=4$, $\int K_4=-\frac{7}{23040}$, certified on $[\frac{1}{4},\frac{1}{2}]$ by all-positive homogeneous degree-4 Bernstein coefficients $(3,24,72,64,16)$), Boole's rule ($r=6$, $\int K_6=\frac{1}{1935360}$, certified by all-positive degree-6 Bernstein coefficients $(13,128,500,960,880,384,64)$), and the degree-5-exact Hermite-Corrected Simpson rule $Q_{\mathrm{CS}}(f)=\frac{7f(0)+16f(1/2)+7f(1)}{30}+\frac{f'(0)-f'(1)}{60}$ whose strictly negative SOS kernel $K_6^{\mathrm{CS}}(t)=-\frac{t^4((10t-7)^2+1)}{72000}$ ($\int K_6^{\mathrm{CS}}=-\frac{1}{604800}$) pairs with Boole's rule to produce an exact two-sided $O(h^7)$ bracket for every $6$-convex function.
+Third, via exact finite-$N$ algebraic deficit identities for Bhatia--Davis, Lagrange--Cauchy--Schwarz, \v{C}eby\v{s}ev, and single-coordinate variance vertex-convexity, we prove by structural induction for \emph{all} $N\ge 1$ (even and odd) the sharp finite-$N$ discrete Popoviciu--Gr\"uss laws $\Var(x)\le\frac{\lfloor N/2\rfloor\lceil N/2\rceil}{N^2}(M-m)^2$ and $|\Cov(x,y)|\le\frac{\lfloor N/2\rfloor\lceil N/2\rceil}{N^2}(M_1-m_1)(M_2-m_2)$.
+Fourth, re-expressing the Euler--Maclaurin periodic Bernoulli kernels in the symmetric coordinate $w=t(1-t)\in[0,\frac{1}{4}]$ yields all-positive polynomial factorizations through order $2k=8$ for both trapezoid and midpoint kernels, together with the exact opposite-sign contraction ratio $B_{2k}(\frac{1}{2})/B_{2k}=-(1-2^{1-2k})$.
+Fifth, we construct homogeneous Bernstein certificates for $\mathrm{Beta}(2,2)$ and $\mathrm{Beta}(3,3)$ weighted Hermite--Hadamard--Fej\'er--Bullen Peano kernels, establish the exact $1{:}3$ four-point partition $M\le\int_0^1 f\le S\le B\le T$, and prove the discrete convex Hermite--Hadamard--Bullen refinement chain for all $n\ge 1$.
+All algebraic, SOS, Bernstein, and arbitrary-$N$ discrete induction certificates are formally machine-checked in 26 standalone zero-Mathlib Lean~4.36.0 theorems (\texttt{0 sorry}, \texttt{-DwarningAsError=true}, core axioms only) and cross-verified by an AST-audited zero-float SymPy and \texttt{pytest} suite.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Classical error analysis in numerical integration and discrete probability rests on five foundational pillars: Peano's integral representation of linear functionals~\cite{Peano1913}, Ostrowski's midpoint--integral bound~\cite{Ostrowski1938} together with Iyengar's sharp Lipschitz trapezoid refinement~\cite{Iyengar1938}, Gr\"uss's covariance inequality~\cite{Gruss1935} paired with Popoviciu's variance bound~\cite{Popoviciu1935} and \v{C}eby\v{s}ev's comonotonic inequality~\cite{Cebysev1882}, the Euler--Maclaurin summation expansion~\cite{Euler1741,Maclaurin1742,Apostol1999}, and the Hermite--Hadamard--Fej\'er--Bullen convexity chain~\cite{Hermite1883,Hadamard1893,Fejer1906,Bullen1978}. In standard treatments~\cite{DavisRabinowitz1984,MitrinovicPecaricFink1991,CeroneDragomir2000,BrassPetras2011}, these inequalities are typically presented as separate upper bounds derived by distinct ad hoc techniques, often leaving out the exact nonnegative deficit terms, the discrete parity gap between even and odd sample sizes $N$, and algebraic positivity certificates suitable for formal verification.
+
+This paper unifies all five pillars under a single principle: \emph{every classical inequality in this family is the shadow of an exact nonnegative algebraic, sum-of-squares (SOS), homogeneous Bernstein, or finite-$N$ deficit identity}. Expressing each remainder directly as a certified nonnegative form yields four concrete structural payoffs:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Complete parameter geometry (Section~\ref{sec:ostrowski}):} Along the one-parameter quadrature family $Q_\theta$ interpolating Midpoint ($\theta=0$) and Trapezoid ($\theta=1$), order-1 $L^1$ and $L^2$ optimality coincide uniquely at Bullen's rule ($\theta=\frac{1}{2}$), while order-2 optimality bifurcates across six strictly ordered thresholds $0 < \frac{1}{3} < \frac{\sqrt{2}}{4} < \frac{3}{8} < \frac{1}{2} < 1$, separating zero-mean exactness (Simpson), $L^1$ optimality ($\frac{\sqrt{2}}{4}$), $L^2$ optimality ($\frac{3}{8}$), and sign-definiteness (Bullen).
+\item \textbf{Two-sided $O(h^5)$ and $O(h^7)$ quadrature brackets (Section~\ref{sec:newtoncotes}):} Certifying opposite-sign Peano kernels via homogeneous Bernstein polynomials pairs Milne's open rule~\cite{Milne1949} with Simpson's rule at order $4$, and pairs a degree-5-exact Hermite-Corrected Simpson rule (with strictly negative SOS Peano kernel) with Boole's rule~\cite{Boole1860} at order $6$, bracketing $\int_0^1 f(t)\,dt$ from both sides for $4$-convex and $6$-convex integrands.
+\item \textbf{Sharp even/odd finite-$N$ Popoviciu--Gr\"uss laws (Section~\ref{sec:gruss}):} Combining the exact finite-$N$ Bhatia--Davis variance deficit~\cite{BhatiaDavis2000}, Lagrange's covariance deficit, and a 1-coordinate variance vertex-convexity deficit identity establishes the exact parity-dependent ceiling $\frac{\lfloor N/2\rfloor\lceil N/2\rceil}{N^2}$ for all $N\ge 1$ (strictly tightening the continuous $\frac{1}{4}$ constant to $\frac{N^2-1}{4N^2}$ for every odd $N$) by pure structural induction.
+\item \textbf{Opposite-sign Bernoulli brackets and weighted Fej\'er--Bullen chains (Sections~\ref{sec:eulermaclaurin}--\ref{sec:fejer}):} Rewriting periodic Bernoulli polynomials in the symmetric variable $w=t(1-t)$ makes both the sign-definiteness and the sharp midpoint-to-trapezoid contraction factor $1-2^{1-2k}$ manifestly algebraic through order $2k=8$; similarly, symmetric $\mathrm{Beta}(2,2)$ and $\mathrm{Beta}(3,3)$ weights admit exact homogeneous Bernstein certificates for the Fej\'er--Bullen kernel, extending cleanly to an all-$n$ discrete convex Hermite--Hadamard--Bullen chain.
+\end{enumerate}
+
+Every algebraic identity, SOS/Bernstein positivity certificate, and arbitrary-$N$ discrete structural induction in Sections~\ref{sec:ostrowski}--\ref{sec:fejer} is formally proved in 26 standalone zero-Mathlib Lean~4.36.0 theorems (\texttt{0 sorry}, \texttt{-DwarningAsError=true}, core axioms only) and independently audited by an AST-verified zero-float SymPy and \texttt{pytest} suite (Section~\ref{sec:verification}).
+
+\section{Five-Threshold Ostrowski--Bullen--Simpson Peano Family and Iyengar Deficit}
+\label{sec:ostrowski}
+
+For a parameter $\theta\in[0,1]$ and an absolutely continuous function $f:[0,1]\to\R$, define the symmetric quadrature remainder functional
+\begin{equation}
+\label{eq:Qtheta}
+Q_\theta(f) \;:=\; \theta\,\frac{f(0)+f(1)}{2} + (1-\theta)\,f\!\left(\frac{1}{2}\right) - \int_0^1 f(t)\,dt.
+\end{equation}
+Special values recover the classical Midpoint ($\theta=0$), Simpson ($\theta=\frac{1}{3}$), Bullen ($\theta=\frac{1}{2}$), and Trapezoid ($\theta=1$) rules~\cite{Bullen1978,DragomirAgarwal1998,CeroneDragomir2000}.
+
+\begin{theorem}[Five-Threshold Ostrowski--Bullen--Simpson Peano Family and Iyengar Deficit]
+\label{thm:ostrowski}
+Let $\theta\in[0,1]$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \textbf{Order-1 Peano representation and Bullen optimality.} For every $f\in W^{1,1}([0,1])$,
+\[
+Q_\theta(f) = \int_0^1 K_{1,\theta}(t)\,f'(t)\,dt, \qquad
+K_{1,\theta}(t) = \begin{cases} t-\frac{\theta}{2}, & t\in[0,\tfrac{1}{2}],\\[2pt] t-1+\frac{\theta}{2}, & t\in(\tfrac{1}{2},1]. \end{cases}
+\]
+Its exact $L^1$ and squared $L^2$ Peano norms satisfy the SOS deficit identities
+\begin{align}
+\|K_{1,\theta}\|_1 &= \frac{2\theta^2-2\theta+1}{4} = \frac{1}{8} + \frac{1}{2}\!\left(\theta-\frac{1}{2}\right)^{\!2} \;\ge\; \frac{1}{8}, \label{eq:k1_l1}\\
+\|K_{1,\theta}\|_2^2 &= \frac{3\theta^2-3\theta+1}{12} = \frac{1}{48} + \frac{1}{4}\!\left(\theta-\frac{1}{2}\right)^{\!2} \;\ge\; \frac{1}{48}, \label{eq:k1_l2}
+\end{align}
+both uniquely minimized at Bullen's parameter $\theta=\frac{1}{2}$.
+
+\item \textbf{Order-2 Peano kernel and six-threshold strict hierarchy.} For every $f\in W^{2,1}([0,1])$,
+\[
+Q_\theta(f) = \int_0^1 K_{2,\theta}(t)\,f''(t)\,dt, \qquad
+K_{2,\theta}(t) = \begin{cases} \frac{t(\theta-t)}{2}, & t\in[0,\tfrac{1}{2}],\\[2pt] \frac{(1-t)(\theta-1+t)}{2}, & t\in(\tfrac{1}{2},1], \end{cases}
+\]
+with signed integral $\int_0^1 K_{2,\theta}(t)\,dt = \frac{3\theta-1}{24}$. In particular:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item $K_{2,\theta}\ge 0$ on $[0,1]$ if and only if $\theta\ge\frac{1}{2}$ (Bullen threshold), $K_{2,\theta}\le 0$ on $[0,1]$ if and only if $\theta\le 0$ (Midpoint threshold), and $\int_0^1 K_{2,\theta}(t)\,dt=0$ if and only if $\theta=\frac{1}{3}$ (Simpson threshold).
+\item On $\theta\in[0,\frac{1}{2}]$, $\|K_{2,\theta}\|_1 = \frac{8\theta^3-3\theta+1}{24}$, uniquely minimized at $\theta_{L^1}^*=\frac{\sqrt{2}}{4}$ with value $\frac{2-\sqrt{2}}{48}$; on $\theta\in[\frac{1}{2},1]$, $\|K_{2,\theta}\|_1=\frac{3\theta-1}{24}$.
+\item For all $\theta\in\R$, the squared $L^2$ Peano norm obeys the exact SOS identity
+\begin{equation}
+\label{eq:k2_l2}
+\|K_{2,\theta}\|_2^2 = \frac{20\theta^2-15\theta+3}{960} = \frac{1}{5120} + \frac{1}{48}\!\left(\theta-\frac{3}{8}\right)^{\!2} \;\ge\; \frac{1}{5120},
+\end{equation}
+uniquely minimized at $\theta_{L^2}^*=\frac{3}{8}$ (strictly outperforming Simpson $\frac{1}{4320}$ and Bullen $\frac{1}{1920}$).
+\item The six canonical parameters and their exact order-2 $L^1$ constants obey the strict orderings
+\begin{gather}
+0 < \frac{1}{3} < \frac{\sqrt{2}}{4} < \frac{3}{8} < \frac{1}{2} < 1, \label{eq:six_thresholds}\\
+\frac{2-\sqrt{2}}{48} < \frac{1}{81} < \frac{19}{1536} < \frac{1}{48} < \frac{1}{24} < \frac{1}{12}. \label{eq:six_l1}
+\end{gather}
+\end{itemize}
+
+\item \textbf{Iyengar (1938) exact Lipschitz integral deficit.} Let $L>0$, $M>0$, and let $f:[0,L]\to\R$ be absolutely continuous with $|f'(t)|\le M$ a.e.\ on $[0,L]$. Set the normalized endpoint slope $s:=\frac{f(L)-f(0)}{ML}\in[-1,1]$ and switching point $t_*:=\frac{L}{2}+\frac{f(L)-f(0)}{2M}\in[0,L]$. Then
+\begin{equation}
+\label{eq:iyengar_deficit}
+\begin{aligned}
+\frac{ML}{4}(1-s^2) - \left(\frac{1}{L}\int_0^L f(t)\,dt - \frac{f(0)+f(L)}{2}\right)
+&= \frac{1}{L}\int_0^{t_*}(t_*-t)\bigl(M-f'(t)\bigr)\,dt \\
+&\quad + \frac{1}{L}\int_{t_*}^L (t-t_*)\bigl(M+f'(t)\bigr)\,dt \;\ge\; 0,
+\end{aligned}
+\end{equation}
+and symmetrically replacing $f$ by $-f$ yields the two-sided sharp bound
+\[
+\left|\frac{1}{L}\int_0^L f(t)\,dt - \frac{f(0)+f(L)}{2}\right| \;\le\; \frac{ML}{4}(1-s^2),
+\]
+with equality in~\eqref{eq:iyengar_deficit} if and only if $f'(t)=M$ a.e.\ on $(0,t_*)$ and $f'(t)=-M$ a.e.\ on $(t_*,L)$ (a tent profile of slope $\pm M$ meeting at $t_*$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} Integration by parts on $[0,\frac{1}{2}]$ and $[\frac{1}{2},1]$ yields directly
+\begin{align*}
+\int_0^{1/2}\!\left(t-\frac{\theta}{2}\right)f'(t)\,dt &+ \int_{1/2}^1\!\left(t-1+\frac{\theta}{2}\right)f'(t)\,dt \\
+&= \left[\left(t-\frac{\theta}{2}\right)f(t)\right]_0^{1/2} + \left[\left(t-1+\frac{\theta}{2}\right)f(t)\right]_{1/2}^1 - \int_0^1 f(t)\,dt \\
+&= \theta\,\frac{f(0)+f(1)}{2} + (1-\theta)\,f\!\left(\frac{1}{2}\right) - \int_0^1 f(t)\,dt = Q_\theta(f).
+\end{align*}
+By the odd symmetry $K_{1,\theta}(1-t)=-K_{1,\theta}(t)$,
+\begin{align*}
+\|K_{1,\theta}\|_1
+&= 2\left(\int_0^{\theta/2}\!\left(\frac{\theta}{2}-t\right)dt + \int_{\theta/2}^{1/2}\!\left(t-\frac{\theta}{2}\right)dt\right) \\
+&= 2\left(\frac{\theta^2}{8}+\frac{(1-\theta)^2}{8}\right) = \frac{2\theta^2-2\theta+1}{4} = \frac{1}{8}+\frac{1}{2}\!\left(\theta-\frac{1}{2}\right)^2,
+\end{align*}
+and $\|K_{1,\theta}\|_2^2 = 2\int_0^{1/2}(t-\frac{\theta}{2})^2\,dt = \frac{3\theta^2-3\theta+1}{12} = \frac{1}{48}+\frac{1}{4}(\theta-\frac{1}{2})^2$.
+
+\emph{(b)} Integrating by parts once more on $[0,\frac{1}{2}]$ and $[\frac{1}{2},1]$ using the vanishing of $K_{2,\theta}(0)=K_{2,\theta}(1)=0$ and the continuity $K_{2,\theta}(\frac{1}{2}^-)=K_{2,\theta}(\frac{1}{2}^+)=\frac{2\theta-1}{8}$ gives $Q_\theta(f)=\int_0^1 K_{2,\theta}(t)f''(t)\,dt$ with $K_{2,\theta}(t)=\frac{t(\theta-t)}{2}$ on $[0,\frac{1}{2}]$ and $K_{2,\theta}(1-t)=K_{2,\theta}(t)$. Its signed integral is $2\int_0^{1/2}\frac{t(\theta-t)}{2}\,dt = \frac{3\theta-1}{24}$. For $\theta\in[0,\frac{1}{2}]$, $K_{2,\theta}$ changes sign uniquely at $t=\theta\in[0,\frac{1}{2}]$, so
+\[
+\|K_{2,\theta}\|_1 = 2\left(\int_0^\theta \frac{t(\theta-t)}{2}\,dt + \int_\theta^{1/2}\frac{t(t-\theta)}{2}\,dt\right) = \frac{8\theta^3-3\theta+1}{24}.
+\]
+Its derivative $\frac{d}{d\theta}\|K_{2,\theta}\|_1 = \frac{24\theta^2-3}{24}=\theta^2-\frac{1}{8}$ vanishes uniquely on $[0,\frac{1}{2}]$ at $\theta_{L^1}^*=\frac{\sqrt{2}}{4}$, giving the global minimum $\frac{2-\sqrt{2}}{48}$. For $\theta\in[\frac{1}{2},1]$, $K_{2,\theta}\ge 0$ everywhere, so $\|K_{2,\theta}\|_1=\int_0^1 K_{2,\theta}=\frac{3\theta-1}{24}$. Computing $\|K_{2,\theta}\|_2^2 = 2\int_0^{1/2}\frac{t^2(\theta-t)^2}{4}\,dt = \frac{20\theta^2-15\theta+3}{960}$ and completing the square yields~\eqref{eq:k2_l2}. Clearing denominators verifies~\eqref{eq:six_thresholds}--\eqref{eq:six_l1}; in particular, $\frac{2-\sqrt{2}}{48}<\frac{1}{81} \iff 114 < 81\sqrt{2} \iff 12996 < 13122$.
+
+\emph{(c)} Observe first that $t_*=\frac{L}{2}(1+s)\in[0,L]$ because $|s|\le 1$, and that $\int_0^{t_*}(t_*-t)\,dt = \frac{t_*^2}{2}$, $\int_{t_*}^L(t-t_*)\,dt = \frac{(L-t_*)^2}{2}$. Integrating by parts on $[0,t_*]$ and $[t_*,L]$ gives
+\begin{align*}
+\frac{1}{L}\int_0^{t_*}(t_*-t)f'(t)\,dt - \frac{1}{L}\int_{t_*}^L(t-t_*)f'(t)\,dt
+&= -\frac{t_*}{L}f(0) - \frac{L-t_*}{L}f(L) + \frac{1}{L}\int_0^L f(t)\,dt.
+\end{align*}
+Combining with $\frac{M}{2L}(t_*^2+(L-t_*)^2) = \frac{ML}{4}(1+s^2)$ and noting that $\frac{t_*}{L}f(0)+\frac{L-t_*}{L}f(L) = \frac{f(0)+f(L)}{2} - \frac{s}{2}(f(L)-f(0)) = \frac{f(0)+f(L)}{2} - \frac{ML}{2}s^2$, the right-hand side of~\eqref{eq:iyengar_deficit} simplifies identically to
+\begin{align*}
+\frac{ML}{4}(1+s^2) - \frac{ML}{2}s^2 &- \left(\frac{1}{L}\int_0^L f(t)\,dt - \frac{f(0)+f(L)}{2}\right) \\
+&= \frac{ML}{4}(1-s^2) - \left(\frac{1}{L}\int_0^L f(t)\,dt - \frac{f(0)+f(L)}{2}\right).
+\end{align*}
+Since $t_*-t\ge 0$ on $[0,t_*]$, $t-t_*\ge 0$ on $[t_*,L]$, and $M\pm f'(t)\ge 0$ a.e., both integrals are nonnegative and vanish if and only if $f'=M$ a.e.\ on $(0,t_*)$ and $f'=-M$ a.e.\ on $(t_*,L)$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=panelA,
+  width=0.415\textwidth,
+  height=5.8cm,
+  xlabel={Parameter $\theta\in[0,1]$},
+  ylabel={Order-2 Peano Norm},
+  xmin=0, xmax=1,
+  ymin=0, ymax=0.10,
+  grid=major,
+  grid style={gray!20},
+  legend pos=north west,
+  legend style={font=\scriptsize, fill=white, fill opacity=0.88},
+  title={\small (A) Order-2 Peano Norms},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize}
+]
+\addplot[blue!75!black, thick] coordinates {
+  (0.0,0.041667)(0.05,0.035458)(0.1,0.029500)(0.15,0.024042)(0.2,0.019333)(0.25,0.015625)(0.3,0.013167)(0.333333,0.012346)(0.353553,0.012204)(0.375,0.012370)(0.4,0.013000)(0.45,0.015792)(0.5,0.020833)(0.6,0.033333)(0.7,0.045833)(0.8,0.058333)(0.9,0.070833)(1.0,0.083333)
+};
+\addlegendentry{$\|K_{2,\theta}\|_1$}
+\addplot[red!75!black, thick, dashed] coordinates {
+  (0.0,0.055902)(0.05,0.048947)(0.1,0.042081)(0.15,0.035355)(0.2,0.028868)(0.25,0.022822)(0.3,0.017678)(0.333333,0.015215)(0.353553,0.014314)(0.375,0.013975)(0.4,0.014434)(0.45,0.017678)(0.5,0.022822)(0.6,0.035355)(0.7,0.048947)(0.8,0.062915)(0.9,0.077055)(1.0,0.091287)
+};
+\addlegendentry{$\|K_{2,\theta}\|_2$}
+\addplot[only marks, mark=*, mark size=1.8pt, blue!75!black] coordinates {
+  (0.0,0.041667)(0.333333,0.012346)(0.353553,0.012204)(0.5,0.020833)(1.0,0.083333)
+};
+\addplot[only marks, mark=square*, mark size=1.8pt, red!75!black] coordinates {
+  (0.375,0.013975)
+};
+\node[font=\tiny, anchor=south] at (axis cs:0.355,0.026) {$\tfrac{1}{3}<\tfrac{\sqrt{2}}{4}<\tfrac{3}{8}$};
+\draw[->, thin, gray!70!black] (axis cs:0.355,0.026) -- (axis cs:0.355,0.0155);
+\node[font=\tiny, anchor=west] at (axis cs:0.525,0.017) {$\theta=\tfrac{1}{2}$};
+\end{axis}
+
+\begin{axis}[
+  at={(panelA.south east)},
+  anchor=south west,
+  xshift=1.85cm,
+  width=0.415\textwidth,
+  height=5.8cm,
+  xlabel={Coordinate $t\in[0,1]$},
+  ylabel={Normalized Bernoulli Kernel},
+  xmin=0, xmax=1,
+  ymin=-1.12, ymax=1.12,
+  grid=major,
+  grid style={gray!20},
+  legend style={font=\tiny, at={(0.50,0.16)}, anchor=center, fill=white, fill opacity=0.88, legend columns=2},
+  title={\small (B) Euler--Maclaurin Kernels},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize}
+]
+\addplot[blue!75!black, thick] coordinates {
+  (0.0,0.0)(0.05,0.0361)(0.1,0.1296)(0.15,0.2601)(0.2,0.4096)(0.25,0.5625)(0.3,0.7056)(0.35,0.8281)(0.4,0.9216)(0.45,0.9801)(0.5,1.0)(0.55,0.9801)(0.6,0.9216)(0.65,0.8281)(0.7,0.7056)(0.75,0.5625)(0.8,0.4096)(0.85,0.2601)(0.9,0.1296)(0.95,0.0361)(1.0,0.0)
+};
+\addlegendentry{$T_4(t)$}
+\addplot[teal!70!black, thick, densely dotted] coordinates {
+  (0.0,0.0)(0.05,0.026353)(0.1,0.101952)(0.15,0.217617)(0.2,0.360448)(0.25,0.515625)(0.3,0.667968)(0.35,0.803257)(0.4,0.909312)(0.45,0.976833)(0.5,1.0)(0.55,0.976833)(0.6,0.909312)(0.65,0.803257)(0.7,0.667968)(0.75,0.515625)(0.8,0.360448)(0.85,0.217617)(0.9,0.101952)(0.95,0.026353)(1.0,0.0)
+};
+\addlegendentry{$T_6(t)$}
+\addplot[red!75!black, thick, dashed] coordinates {
+  (0.0,-1.0)(0.05,-0.9639)(0.1,-0.8704)(0.15,-0.7399)(0.2,-0.5904)(0.25,-0.4375)(0.3,-0.2944)(0.35,-0.1719)(0.4,-0.0784)(0.45,-0.0199)(0.5,0.0)(0.55,-0.0199)(0.6,-0.0784)(0.65,-0.1719)(0.7,-0.2944)(0.75,-0.4375)(0.8,-0.5904)(0.85,-0.7399)(0.9,-0.8704)(0.95,-0.9639)(1.0,-1.0)
+};
+\addlegendentry{$M_4(t)$}
+\addplot[orange!85!black, thick, dashdotted] coordinates {
+  (0.0,-1.0)(0.05,-0.973647)(0.1,-0.898048)(0.15,-0.782383)(0.2,-0.639552)(0.25,-0.484375)(0.3,-0.332032)(0.35,-0.196743)(0.4,-0.090688)(0.45,-0.023167)(0.5,0.0)(0.55,-0.023167)(0.6,-0.090688)(0.65,-0.196743)(0.7,-0.332032)(0.75,-0.484375)(0.8,-0.639552)(0.85,-0.782383)(0.9,-0.898048)(0.95,-0.973647)(1.0,-1.0)
+};
+\addlegendentry{$M_6(t)$}
+\addplot[black!55, thin] coordinates {(0,0)(1,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Exact Peano and Bernoulli kernel geometry.} \textbf{(A)} Order-2 Peano norms $\|K_{2,\theta}\|_1$ and $\|K_{2,\theta}\|_2$ on $\theta\in[0,1]$, showing the bifurcation of the canonical thresholds $0<\frac{1}{3}<\frac{\sqrt{2}}{4}<\frac{3}{8}<\frac{1}{2}<1$ (Theorem~\ref{thm:ostrowski}). \textbf{(B)} Normalized opposite-sign Euler--Maclaurin kernels $T_4(t)=16w^2$, $T_6(t)=\frac{32}{3}w^2(2w+1)$ (nonnegative trapezoid upper envelopes) versus $M_4(t)=-(1-4w)(4w+1)$, $M_6(t)=-\frac{1}{3}(1-4w)(16w^2+12w+3)$ (nonpositive midpoint lower envelopes) in $w=t(1-t)$ (Theorem~\ref{thm:eulermaclaurin}). All coordinates computed at 30-digit precision via \texttt{mpmath}.}
+\label{fig:peano_bernoulli}
+\end{figure}
+
+\section{Bernstein-Certified Newton--Cotes and Hermite--Simpson Peano Hierarchy}
+\label{sec:newtoncotes}
+
+We now elevate the Peano-kernel sign-definiteness program to higher-order quadrature rules $Q(f) - \int_0^1 f(t)\,dt = \int_0^1 K_r(t)\,f^{(r)}(t)\,dt$ ($r\in\{4,6\}$). A polynomial $P(t)$ of degree $d$ on a subinterval $[a,b]$ is certified nonnegative by substituting the barycentric parametrization $t=\frac{ax+by}{x+y}$ ($x,y\ge 0$, $x+y>0$) and verifying that all coefficients of the homogeneous Bernstein form $(x+y)^d P\!\left(\frac{ax+by}{x+y}\right)$ are nonnegative.
+
+\begin{theorem}[Bernstein-Certified Newton--Cotes and Hermite--Simpson Peano Kernels]
+\label{thm:newtoncotes}
+For $f\in W^{r,1}([0,1])$ with $Q(f)-\int_0^1 f(t)\,dt=\int_0^1 K_r(t)\,f^{(r)}(t)\,dt$, every kernel below satisfies $K_r(1-t)=K_r(t)$ and obeys the following exact sign-definiteness certificates:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \textbf{Simpson's rule ($r=4$):} $Q_{\mathrm{Simp}}(f)=\frac{f(0)+4f(1/2)+f(1)}{6}$ has
+\[
+K_4^{\mathrm{Simp}}(t) = \frac{t^3(2-3t)}{72} \;\ge\; 0 \quad (t\in[0,\tfrac{1}{2}]), \qquad \int_0^1 K_4^{\mathrm{Simp}}(t)\,dt = +\frac{1}{2880}.
+\]
+\item \textbf{$3/8$-Simpson rule ($r=4$):} $Q_{3/8}(f)=\frac{f(0)+3f(1/3)+3f(2/3)+f(1)}{8}$ has $K_4^{3/8}(t)=\frac{t^3(1-2t)}{48}\ge 0$ on $[0,\frac{1}{3}]$, and on $[\frac{1}{3},\frac{2}{3}]$ with $t=\frac{1}{2}+u$ ($|u|\le\frac{1}{6}$),
+\[
+K_4^{3/8}\!\left(\tfrac{1}{2}+u\right) = \frac{(1-12u^2)(1+12u^2)}{3456} \;\ge\; \frac{1}{5184} \;>\; 0, \qquad \int_0^1 K_4^{3/8}(t)\,dt = +\frac{1}{6480}.
+\]
+\item \textbf{Milne's open rule ($r=4$, opposite sign):} $Q_{\mathrm{Milne}}(f)=\frac{2f(1/4)-f(1/2)+2f(3/4)}{3}$ has $K_4^{\mathrm{Milne}}(t)=-\frac{t^4}{24}\le 0$ on $[0,\frac{1}{4}]$, and on $[\frac{1}{4},\frac{1}{2}]$ under $t=\frac{x+2y}{4(x+y)}$ ($x,y\ge 0$, $x+y>0$),
+\begin{equation}
+\label{eq:milne_bern}
+18432\,(x+y)^4\bigl(-K_4^{\mathrm{Milne}}(t)\bigr) = 3x^4 + 24x^3y + 72x^2y^2 + 64xy^3 + 16y^4 \;>\; 0,
+\end{equation}
+with $\int_0^1 K_4^{\mathrm{Milne}}(t)\,dt = -\frac{7}{23040}$.
+\item \textbf{Boole's rule ($r=6$):} $Q_{\mathrm{Boole}}(f)=\frac{7f(0)+32f(1/4)+12f(1/2)+32f(3/4)+7f(1)}{90}$ has $K_6^{\mathrm{Boole}}(t)=\frac{t^5(7-15t)}{10800}\ge 0$ on $[0,\frac{1}{4}]$, and on $[\frac{1}{4},\frac{1}{2}]$ under $t=\frac{x+2y}{4(x+y)}$ ($x,y\ge 0$, $x+y>0$),
+\begin{equation}
+\label{eq:boole_bern}
+\begin{aligned}
+44236800\,(x+y)^6 K_6^{\mathrm{Boole}}(t)
+&= 13x^6 + 128x^5y + 500x^4y^2 + 960x^3y^3 \\
+&\quad + 880x^2y^4 + 384xy^5 + 64y^6 \;>\; 0,
+\end{aligned}
+\end{equation}
+with $\int_0^1 K_6^{\mathrm{Boole}}(t)\,dt = +\frac{1}{1935360}$.
+\item \textbf{Hermite-Corrected Simpson rule ($r=6$, opposite sign):} The derivative-corrected 3-point rule
+\begin{equation}
+\label{eq:Q_CS}
+Q_{\mathrm{CS}}(f) \;:=\; \frac{7f(0)+16f(\frac{1}{2})+7f(1)}{30} + \frac{f'(0)-f'(1)}{60}
+\end{equation}
+is exact on all polynomials of degree $\le 5$ and has strictly negative SOS Peano kernel on $(0,\frac{1}{2}]$:
+\begin{equation}
+\label{eq:cs_sos}
+K_6^{\mathrm{CS}}(t) = -\frac{t^4(10t^2-14t+5)}{7200} = -\frac{t^4\bigl((10t-7)^2 + 1\bigr)}{72000} \;<\; 0 \quad (t\in(0,\tfrac{1}{2}]),
+\end{equation}
+with $\int_0^1 K_6^{\mathrm{CS}}(t)\,dt = -\frac{1}{604800}$.
+Consequently, every $4$-convex function ($f^{(4)}\ge 0$) obeys the exact $O(h^5)$ two-sided bracket
+\[
+Q_{\mathrm{Milne}}(f) \;\le\; \int_0^1 f(t)\,dt \;\le\; Q_{3/8}(f) \quad\text{and}\quad Q_{\mathrm{Milne}}(f) \;\le\; \int_0^1 f(t)\,dt \;\le\; Q_{\mathrm{Simp}}(f),
+\]
+while every $6$-convex function ($f^{(6)}\ge 0$) obeys the exact $O(h^7)$ two-sided bracket
+\begin{equation}
+\label{eq:oh7_bracket}
+Q_{\mathrm{CS}}(f) \;\le\; \int_0^1 f(t)\,dt \;\le\; Q_{\mathrm{Boole}}(f).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Peano's kernel theorem~\cite{Peano1913,DavisRabinowitz1984,BrassPetras2011}, for any functional $R(f)=Q(f)-\int_0^1 f(t)\,dt$ vanishing on polynomials of degree $<r$, $K_r(t)=\frac{1}{(r-1)!}R_x[(x-t)_+^{r-1}]$. All five rules are symmetric around $t=\frac{1}{2}$ and exact on polynomials of degree $r-1$ (for $Q_{\mathrm{CS}}$, direct evaluation on $1,x,x^2,x^3,x^4,x^5$ gives $1,\frac{1}{2},\frac{1}{3},\frac{1}{4},\frac{1}{5},\frac{1}{6}$, and $Q_{\mathrm{CS}}(x^6)-\frac{1}{7}=-\frac{1}{840}$, which divided by $6!=720$ gives $-\frac{1}{604800}$). Since $r$ is even and each rule is symmetric, $K_r(1-t)=K_r(t)$, so it suffices to evaluate $K_r(t)$ on $[0,\frac{1}{2}]$.
+
+\emph{(a)--(b)} On $[0,\frac{1}{2}]$, $K_4^{\mathrm{Simp}}(t) = \frac{1}{6}[\frac{2}{3}(\frac{1}{2}-t)^3 + \frac{1}{6}(1-t)^3] - \frac{(1-t)^4}{24} = \frac{t^3(2-3t)}{72}\ge 0$ because $2-3t\ge\frac{1}{2}$. For $Q_{3/8}$, on $[0,\frac{1}{3}]$ direct expansion yields $\frac{t^3(1-2t)}{48}\ge 0$ ($1-2t\ge\frac{1}{3}$), while on $[\frac{1}{3},\frac{2}{3}]$ substituting $t=\frac{1}{2}+u$ ($|u|\le\frac{1}{6}$) gives $\frac{1-144u^4}{3456} = \frac{(1-12u^2)(1+12u^2)}{3456} \ge \frac{(1-1/3)\cdot 1}{3456} = \frac{1}{5184}>0$.
+
+\emph{(c)--(d)} For Milne's rule, on $[0,\frac{1}{4}]$ the exactness on $(x-t)^3$ reduces $K_4^{\mathrm{Milne}}(t)$ to $-\frac{t^4}{24}\le 0$ (since all nodes lie in $[\frac{1}{4},\frac{3}{4}]$). On $[\frac{1}{4},\frac{1}{2}]$, $-18432\,K_4^{\mathrm{Milne}}(t) = 768t^4-2048t^3+1536t^2-384t+32$; setting $t=\frac{u}{4v}$ with $u=x+2y$, $v=x+y$ yields $3u^4-32u^3v+96u^2v^2-96uv^3+32v^4 = 3x^4+24x^3y+72x^2y^2+64xy^3+16y^4>0$. For Boole's rule, on $[0,\frac{1}{4}]$ exactness on $(x-t)^5$ gives $K_6^{\mathrm{Boole}}(t)=\frac{t^5(7-15t)}{10800}\ge 0$ ($7-15t\ge\frac{13}{4}$). On $[\frac{1}{4},\frac{1}{2}]$, setting $t=\frac{u}{4v}$ ($u=x+2y$, $v=x+y$) in $44236800\,K_6^{\mathrm{Boole}}(t)$ yields $-15u^6+156u^5v-640u^4v^2+1280u^3v^3-1280u^2v^4+640uv^5-128v^6 = 13x^6+128x^5y+500x^4y^2+960x^3y^3+880x^2y^4+384xy^5+64y^6>0$.
+
+\emph{(e)} For $Q_{\mathrm{CS}}$ on $[0,\frac{1}{2}]$, the derivative term $-\frac{1}{60}\frac{d}{dx}[(x-t)^5]\big|_{x=1}=-\frac{5}{60}(1-t)^4$ combines with the node terms $\frac{16}{30}(\frac{1}{2}-t)^5+\frac{7}{30}(1-t)^5$ (divided by $5!=120$) minus $\frac{(1-t)^6}{720}$ to yield $K_6^{\mathrm{CS}}(t)=-\frac{t^4(10t^2-14t+5)}{7200} = -\frac{t^4((10t-7)^2+1)}{72000}<0$ on $(0,\frac{1}{2}]$. Since $K_4^{\mathrm{Milne}}\le 0\le K_4^{\mathrm{Simp}}, K_4^{3/8}$ and $K_6^{\mathrm{CS}}\le 0\le K_6^{\mathrm{Boole}}$, multiplying by $f^{(4)}\ge 0$ or $f^{(6)}\ge 0$ and integrating yields the two-sided brackets, including~\eqref{eq:oh7_bracket}.
+\end{proof}
+
+\begin{remark}[Composite scaling]
+On any interval $[a,b]$ partitioned into $m$ uniform subpanels of width $h=(b-a)/m$, the brackets in Theorem~\ref{thm:newtoncotes} scale with $h^4(b-a)$ (order 4) and $h^6(b-a)$ (order 6), while the interior endpoint derivative terms $f'(x_j)-f'(x_j)$ in the composite Hermite-Corrected Simpson rule telescope cleanly to the single boundary correction $\frac{h^2}{60}(f'(a)-f'(b))$.
+\end{remark}
+
+\section{Finite-\texorpdfstring{$N$}{N} Bhatia--Davis, Lagrange, \texorpdfstring{\v{C}eby\v{s}ev}{Cebysev}, and Sharp Even/Odd Discrete Popoviciu--Gr\"uss Laws}
+\label{sec:gruss}
+
+For real sequences $x=(x_1,\dots,x_N)$ and $y=(y_1,\dots,y_N)$ ($N\ge 1$), write $\bar{x}=\frac{1}{N}\sum_{i=1}^N x_i$, $\bar{y}=\frac{1}{N}\sum_{i=1}^N y_i$, $\Var(x)=\frac{1}{N}\sum_{i=1}^N(x_i-\bar{x})^2$, and $\Cov(x,y)=\frac{1}{N}\sum_{i=1}^N(x_i-\bar{x})(y_i-\bar{y})$. In the continuous setting, Popoviciu's bound~\cite{Popoviciu1935} gives $\Var(X)\le\frac{1}{4}(M-m)^2$ and Gr\"uss's inequality~\cite{Gruss1935} gives $|\Cov(X,Y)|\le\frac{1}{4}(M_1-m_1)(M_2-m_2)$. For finite discrete samples of odd cardinality $N=2q+1$, the constant $\frac{1}{4}$ is \emph{never} attainable.
+
+\begin{theorem}[Exact Finite-$N$ Deficit Identities and Sharp Even/Odd Popoviciu--Gr\"uss Laws]
+\label{thm:gruss}
+Let $N\ge 1$, $x\in[m_1,M_1]^N$, and $y\in[m_2,M_2]^N$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact finite-$N$ Bhatia--Davis, Lagrange, and \v{C}eby\v{s}ev deficit identities:}
+\begin{align}
+(M_1-\bar{x})(\bar{x}-m_1) - \Var(x) &= \frac{1}{N}\sum_{i=1}^N (M_1-x_i)(x_i-m_1) \;\ge\; 0, \label{eq:bhatiadavis}\\
+\Var(x)\Var(y) - \Cov(x,y)^2 &= \frac{1}{N^2}\sum_{1\le i<j\le N}\bigl((x_i-\bar{x})(y_j-\bar{y})-(x_j-\bar{x})(y_i-\bar{y})\bigr)^2 \;\ge\; 0, \label{eq:lagrange_cov}\\
+\Cov(x,y) &= \frac{1}{N^2}\sum_{1\le i<j\le N}(x_i-x_j)(y_i-y_j). \label{eq:chebyshev_id}
+\end{align}
+In particular, $\Cov(x,y)\ge 0$ whenever $x,y$ are comonotonic ($(x_i-x_j)(y_i-y_j)\ge 0$ for all $i<j$).
+
+\item \textbf{Exact 1-coordinate variance vertex-convexity deficit:} Fix $1\le \mathrm{idx}\le N$ and let $x^{(m)},x^{(M)}$ denote $x$ with coordinate $x_{\mathrm{idx}}$ replaced by $m_1,M_1$, respectively. Whenever $m_1<M_1$,
+\begin{equation}
+\label{eq:vertex_conv}
+\frac{(M_1-x_{\mathrm{idx}})\Var(x^{(m)}) + (x_{\mathrm{idx}}-m_1)\Var(x^{(M)})}{M_1-m_1} - \Var(x)
+= \frac{N-1}{N^2}\,(M_1-x_{\mathrm{idx}})(x_{\mathrm{idx}}-m_1) \;\ge\; 0.
+\end{equation}
+Consequently, $\Var(x)\le\max\{\Var(x^{(m)}),\Var(x^{(M)})\}$.
+
+\item \textbf{Sharp finite-$N$ even/odd Popoviciu--Gr\"uss laws:} For \emph{every} $N\ge 1$ (both even and odd),
+\begin{align}
+\Var(x) &\;\le\; \frac{\lfloor N/2\rfloor\lceil N/2\rceil}{N^2}\,(M_1-m_1)^2, \label{eq:popoviciu_sharp}\\
+\bigl|\Cov(x,y)\bigr| &\;\le\; \frac{\lfloor N/2\rfloor\lceil N/2\rceil}{N^2}\,(M_1-m_1)(M_2-m_2). \label{eq:gruss_sharp}
+\end{align}
+Both inequalities are sharp for every $N\ge 1$: equality holds in~\eqref{eq:popoviciu_sharp} when $x$ places $\lfloor N/2\rfloor$ coordinates at $m_1$ and $\lceil N/2\rceil$ coordinates at $M_1$ (or vice versa), and equality holds in~\eqref{eq:gruss_sharp} when $x$ and $y$ share the same balanced extremal partition (or complementary partitions for $-\Cov$). For odd $N=2q+1$, the sharp constant is $\frac{q(q+1)}{(2q+1)^2}=\frac{1}{4}\bigl(1-\frac{1}{N^2}\bigr)<\frac{1}{4}$ (e.g., $\frac{2}{9}$ at $N=3$, $\frac{6}{25}$ at $N=5$, $\frac{12}{49}$ at $N=7$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} Expanding the right-hand side of~\eqref{eq:bhatiadavis} yields $(M_1+m_1)\bar{x}-\frac{1}{N}\sum x_i^2-M_1m_1 = (M_1-\bar{x})(\bar{x}-m_1)-(\frac{1}{N}\sum x_i^2-\bar{x}^2)$ (cf.~\cite{BhatiaDavis2000}). Setting $u_i=x_i-\bar{x}$ and $v_i=y_i-\bar{y}$, the classical Lagrange identity $(\sum u_i^2)(\sum v_i^2)-(\sum u_i v_i)^2 = \sum_{1\le i<j\le N}(u_i v_j-u_j v_i)^2$ divided by $N^2$ gives~\eqref{eq:lagrange_cov}. Expanding $\sum_{i<j}(x_i-x_j)(y_i-y_j) = N\sum x_i y_i - (\sum x_i)(\sum y_i)$ and dividing by $N^2$ yields~\eqref{eq:chebyshev_id}~\cite{Cebysev1882,HardyLittlewoodPolya1952}.
+
+\emph{(b)} Write $S=\sum_{i=1}^N x_i$ and $Q=\sum_{i=1}^N x_i^2$, so $N^2\Var(x)=NQ-S^2$. Replacing $x_{\mathrm{idx}}$ by $v\in\{m_1,M_1\}$ shifts $S\mapsto S-x_{\mathrm{idx}}+v$ and $Q\mapsto Q-x_{\mathrm{idx}}^2+v^2$, whence
+\[
+N^2\Var(x^{(v)}) - N^2\Var(x) = (N-1)(v^2-x_{\mathrm{idx}}^2) - 2(S-x_{\mathrm{idx}})(v-x_{\mathrm{idx}}).
+\]
+Forming the convex combination $(M_1-x_{\mathrm{idx}})N^2(\Var(x^{(m)})-\Var(x))+(x_{\mathrm{idx}}-m_1)N^2(\Var(x^{(M)})-\Var(x))$ cancels the linear term $-2(S-x_{\mathrm{idx}})$ identically and leaves
+\[
+(N-1)\bigl[(M_1-x_{\mathrm{idx}})(m_1^2-x_{\mathrm{idx}}^2)+(x_{\mathrm{idx}}-m_1)(M_1^2-x_{\mathrm{idx}}^2)\bigr]
+= (N-1)(M_1-m_1)(M_1-x_{\mathrm{idx}})(x_{\mathrm{idx}}-m_1),
+\]
+establishing~\eqref{eq:vertex_conv}. Since $M_1-x_{\mathrm{idx}}\ge 0$ and $x_{\mathrm{idx}}-m_1\ge 0$, the convex combination of $\Var(x^{(m)})$ and $\Var(x^{(M)})$ is at least $\Var(x)$, forcing $\Var(x)\le\max\{\Var(x^{(m)}),\Var(x^{(M)})\}$.
+
+\emph{(c)} Iterating~\eqref{eq:vertex_conv} sequentially across coordinates $\mathrm{idx}=1,2,\dots,N$ produces an extremal vector $z\in\{m_1,M_1\}^N$ satisfying $\Var(x)\le\Var(z)$ (for $m_1=M_1$, both sides of~\eqref{eq:popoviciu_sharp} vanish). If $z$ has $k$ entries equal to $M_1$ and $N-k$ entries equal to $m_1$ ($0\le k\le N$), then $\sum z_i=(N-k)m_1+kM_1$ and $\sum z_i^2=(N-k)m_1^2+kM_1^2$, so
+\[
+N^2\Var(z) = k(N-k)(M_1-m_1)^2.
+\]
+For even $N=2q$, $q^2-k(2q-k)=(q-k)^2\ge 0$; for odd $N=2q+1$, $q(q+1)-k(2q+1-k)=(k-q)(k-q-1)\ge 0$ for every integer $k\in\Z$. Thus $k(N-k)\le\lfloor N/2\rfloor\lceil N/2\rceil$, proving~\eqref{eq:popoviciu_sharp}. Finally, combining~\eqref{eq:lagrange_cov} with~\eqref{eq:popoviciu_sharp} applied to both $x$ and $y$ yields
+\[
+\Cov(x,y)^2 \;\le\; \Var(x)\Var(y) \;\le\; \left(\frac{\lfloor N/2\rfloor\lceil N/2\rceil}{N^2}\right)^{\!2}(M_1-m_1)^2(M_2-m_2)^2,
+\]
+and taking nonnegative square roots establishes~\eqref{eq:gruss_sharp}. Attainability follows by setting $x_i=M_1, y_i=M_2$ on any subset of size $\lfloor N/2\rfloor$ and $x_i=m_1, y_i=m_2$ on the complement.
+\end{proof}
+
+\section{Opposite-Sign Euler--Maclaurin Bernoulli-Kernel Brackets}
+\label{sec:eulermaclaurin}
+
+Let $B_n(t)$ denote the $n$-th Bernoulli polynomial and $B_n=B_n(0)$ the $n$-th Bernoulli number ($B_2=\frac{1}{6}$, $B_4=-\frac{1}{30}$, $B_6=\frac{1}{42}$, $B_8=-\frac{1}{30}$, $B_{10}=\frac{5}{66}$). For $f\in C^{2k}([0,1])$, the Euler--Maclaurin summation formula~\cite{Euler1741,Maclaurin1742,Apostol1999} expresses both the trapezoid and midpoint corrected remainders via the periodic shifted Bernoulli kernels $B_{2k}(t)-B_{2k}$ and $B_{2k}(t)-B_{2k}(\frac{1}{2})$:
+\begin{align}
+\frac{f(0)+f(1)}{2} - \int_0^1 f(t)\,dt &- \sum_{j=1}^{k-1}\frac{B_{2j}}{(2j)!}\bigl(f^{(2j-1)}(1)-f^{(2j-1)}(0)\bigr) \nonumber\\
+&= -\frac{1}{(2k)!}\int_0^1 \bigl(B_{2k}(t)-B_{2k}\bigr)\,f^{(2k)}(t)\,dt, \label{eq:em_trap}\\
+f\!\left(\frac{1}{2}\right) - \int_0^1 f(t)\,dt &- \sum_{j=1}^{k-1}\frac{B_{2j}(\frac{1}{2})}{(2j)!}\bigl(f^{(2j-1)}(1)-f^{(2j-1)}(0)\bigr) \nonumber\\
+&= -\frac{1}{(2k)!}\int_0^1 \bigl(B_{2k}(t)-B_{2k}(\tfrac{1}{2})\bigr)\,f^{(2k)}(t)\,dt. \label{eq:em_mid}
+\end{align}
+
+\begin{theorem}[Opposite-Sign Euler--Maclaurin Bernoulli-Kernel Factorizations and Envelopes]
+\label{thm:eulermaclaurin}
+Introduce the symmetric nonnegative coordinates $w:=t(1-t)\in[0,\frac{1}{4}]$ and $1-4w=(1-2t)^2\in[0,1]$ for $t\in[0,1]$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \textbf{Manifestly positive trapezoid Bernoulli kernels ($2k=2,4,6,8$):}
+\begin{align*}
+-\bigl(B_2(t)-B_2\bigr) &= w, & B_4(t)-B_4 &= w^2,\\
+-\bigl(B_6(t)-B_6\bigr) &= \frac{w^2(2w+1)}{2}, & B_8(t)-B_8 &= \frac{w^2(3w^2+4w+2)}{3}.
+\end{align*}
+Every polynomial has strictly positive coefficients in $w\ge 0$, attaining its exact sharp maximum on $[0,1]$ at $t=\frac{1}{2}$ ($w=\frac{1}{4}$) with values $\frac{1}{4}$, $\frac{1}{16}$, $\frac{3}{64}$, and $\frac{51}{768}$, respectively.
+
+\item \textbf{Manifestly opposite-sign midpoint Bernoulli kernels ($2k=2,4,6,8$):}
+\begin{align*}
+B_2(t)-B_2(\tfrac{1}{2}) &= \frac{1-4w}{4}, \\
+-\bigl(B_4(t)-B_4(\tfrac{1}{2})\bigr) &= \frac{(1-4w)(4w+1)}{16}, \\
+B_6(t)-B_6(\tfrac{1}{2}) &= \frac{(1-4w)(16w^2+12w+3)}{64}, \\
+-\bigl(B_8(t)-B_8(\tfrac{1}{2})\bigr) &= \frac{(1-4w)(192w^3+304w^2+204w+51)}{768}.
+\end{align*}
+Every factor is manifestly nonnegative on $[0,1]$ (vanishing solely at $t=\frac{1}{2}$), certifying that $B_{2k}(t)-B_{2k}$ and $B_{2k}(t)-B_{2k}(\frac{1}{2})$ have strictly opposite signs on $(0,\frac{1}{2})\cup(\frac{1}{2},1)$.
+
+\item \textbf{Exact midpoint-to-trapezoid contraction law:} For every integer $k\ge 1$, the integrated kernel ratio satisfies the exact opposite-sign contraction identity
+\begin{equation}
+\label{eq:em_ratio}
+\frac{B_{2k}(\frac{1}{2})}{B_{2k}} = -\!\left(1 - 2^{1-2k}\right) \;\in\; (-1,0),
+\end{equation}
+yielding $-\frac{1}{2},-\frac{7}{8},-\frac{31}{32},-\frac{127}{128},-\frac{511}{512}$ for $k=1,2,3,4,5$. In particular, whenever $f^{(2k)}$ does not change sign on $[0,1]$, the order-$(2k-2)$ Euler--Maclaurin corrected trapezoid and midpoint approximations bracket $\int_0^1 f(t)\,dt$ from opposite sides (Figure~\ref{fig:peano_bernoulli}B).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $B_{2k}(1-t)=B_{2k}(t)$, both $B_{2k}(t)-B_{2k}$ and $B_{2k}(t)-B_{2k}(\frac{1}{2})$ are polynomials in $w=t(1-t)$ of degree $k$. Using the explicit Bernoulli polynomials $B_2(t)=t^2-t+\frac{1}{6}$, $B_4(t)=t^4-2t^3+t^2-\frac{1}{30}$, $B_6(t)=t^6-3t^5+\frac{5}{2}t^4-\frac{1}{2}t^2+\frac{1}{42}$, and $B_8(t)=t^8-4t^7+\frac{14}{3}t^6-\frac{7}{3}t^4+\frac{2}{3}t^2-\frac{1}{30}$, direct algebraic substitution $w=t(1-t)$ and $1-4w=(1-2t)^2$ establishes all eight identities in (a) and (b). Since each trapezoid kernel is a strictly increasing polynomial in $w\in[0,\frac{1}{4}]$ with nonnegative coefficients, its range on $[0,1]$ is $[0,\text{val}(w=\frac{1}{4})]$, yielding $\frac{1}{4},\frac{1}{16},\frac{3}{64},\frac{51}{768}$ (attained uniquely at $t=\frac{1}{2}$). For (c), the multiplication theorem $B_n(2x)=2^{n-1}(B_n(x)+B_n(x+\frac{1}{2}))$ evaluated at $x=0$ for $n=2k$ gives $B_{2k}=2^{2k-1}(B_{2k}+B_{2k}(\frac{1}{2}))$, whence $B_{2k}(\frac{1}{2})=(2^{1-2k}-1)B_{2k}$ and~\eqref{eq:em_ratio} follows immediately since $B_{2k}\neq 0$ for all $k\ge 1$. Integrating~\eqref{eq:em_trap}--\eqref{eq:em_mid} against $f^{(2k)}$ of constant sign yields opposite-signed remainders.
+\end{proof}
+
+\section{Weighted Hermite--Hadamard--Fej\'er--Bullen and Discrete Convex Refinement Chains}
+\label{sec:fejer}
+
+Let $w:[0,1]\to[0,\infty)$ be a symmetric integrable weight ($w(1-t)=w(t)$, $\int_0^1 w(t)\,dt=1$) and define its repeated antiderivatives $W_1(t):=\int_0^t w(s)\,ds$ and $W_2(t):=\int_0^t (t-s)w(s)\,ds$. Set $M(f):=f(\frac{1}{2})$, $T(f):=\frac{f(0)+f(1)}{2}$, $B(f):=\frac{M(f)+T(f)}{2}$, $S(f):=\frac{2M(f)+T(f)}{3}$, and $I_w(f):=\int_0^1 w(t)f(t)\,dt$.
+
+\begin{theorem}[Weighted Fej\'er--Bullen Certificates and Discrete Convex Chain]
+\label{thm:fejer}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \textbf{Weighted Fej\'er--Bullen Peano representations:} For every $f\in W^{2,1}([0,1])$ and symmetric normalized weight $w$ ($\int_0^1 w=1$, so $W_1(\frac{1}{2})=\frac{1}{2}$),
+\begin{align}
+I_w(f) - M(f) &= \int_0^{1/2} W_2(t)\,\bigl(f''(t)+f''(1-t)\bigr)\,dt, \label{eq:fejer_M}\\
+T(f) - I_w(f) &= \int_0^{1/2} \!\left(\frac{t}{2}-W_2(t)\right)\bigl(f''(t)+f''(1-t)\bigr)\,dt, \label{eq:fejer_T}\\
+B(f) - I_w(f) &= \int_0^{1/2} \!\left(\frac{t}{4}-W_2(t)\right)\bigl(f''(t)+f''(1-t)\bigr)\,dt. \label{eq:fejer_B}
+\end{align}
+Since $0\le W_1(s)\le\frac{1}{2}$ on $[0,\frac{1}{2}]$, $0\le W_2(t)\le\frac{t}{2}$ always holds (recovering Fej\'er's inequality $M(f)\le I_w(f)\le T(f)$ for all convex $f$~\cite{Fejer1906}). Moreover, the weighted Bullen refinement $I_w(f)\le B(f)$ holds for every convex $f$ whenever $W_2(t)\le\frac{t}{4}$ on $[0,\frac{1}{2}]$, which is certified by exact all-positive homogeneous Bernstein polynomials ($t=\frac{y}{2(x+y)}$, $x,y\ge 0$, $x+y>0$) for symmetric Beta weights:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item $\mathrm{Beta}(2,2)$ ($w(t)=6t(1-t)$, $W_2(t)=t^3-\frac{t^4}{2}=\frac{t^3(2-t)}{2}\ge 0$):
+\[
+32\,(x+y)^4\!\left(\frac{t}{4}-W_2(t)\right) = 4x^3y + 12x^2y^2 + 8xy^3 + y^4 \;\ge\; 0.
+\]
+\item $\mathrm{Beta}(3,3)$ ($w(t)=30t^2(1-t)^2$, $W_2(t)=\frac{5}{2}t^4-3t^5+t^6=\frac{t^4((2t-3)^2+1)}{4}\ge 0$):
+\[
+64\,(x+y)^6\!\left(\frac{t}{4}-W_2(t)\right) = 8x^5y + 40x^4y^2 + 80x^3y^3 + 70x^2y^4 + 26xy^5 + 3y^6 \;\ge\; 0.
+\]
+\end{itemize}
+
+\item \textbf{Four-point $1{:}3$ refinement chain:} For every $f\in W^{4,1}([0,1])$ with $f''\ge 0$ and $f^{(4)}\ge 0$,
+\begin{equation}
+\label{eq:four_point_chain}
+M(f) \;\le\; \int_0^1 f(t)\,dt \;\le\; S(f) \;\le\; B(f) \;\le\; T(f),
+\end{equation}
+with exact $1{:}3$ interval partition $B(f)-S(f)=\frac{1}{6}(T(f)-M(f))$ and $T(f)-B(f)=\frac{1}{2}(T(f)-M(f))$.
+
+\item \textbf{Arbitrary-$n$ discrete convex Hermite--Hadamard--Bullen chain:} Let $n\ge 1$ and let $f:\N\to\R$ be discrete convex ($\Delta^2 f(k):=f(k+2)-2f(k+1)+f(k)\ge 0$ for all $k\ge 0$). Define the scaled composite trapezoid functional $J_n(f):=f(0)+2\sum_{k=1}^{2n-1}f(k)+f(2n)$. Then
+\begin{equation}
+\label{eq:disc_hhb}
+4n\,f(n) \;\le\; J_n(f) \;\le\; n\bigl(f(0)+2f(n)+f(2n)\bigr) \;\le\; 2n\bigl(f(0)+f(2n)\bigr).
+\end{equation}
+Equality holds in $J_n(f)\le n(f(0)+2f(n)+f(2n))$ for every piecewise-linear V-shaped extremal $f(k)=|k-n|$ (and in all three inequalities for every affine sequence).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} By symmetry $w(1-t)=w(t)$ and $W_1(\frac{1}{2})=\frac{1}{2}$, writing $g(t):=f(t)+f(1-t)$ gives $I_w(f)=\int_0^{1/2}w(t)g(t)\,dt$ and $g'(\frac{1}{2})=0$. Integrating by parts twice against $W_2''(t)=w(t)$ with $W_2(0)=W_2'(0)=0$ and $W_2'(\frac{1}{2})=\frac{1}{2}$ yields
+\begin{align*}
+\int_0^{1/2}W_2(t)g''(t)\,dt
+&= \bigl[W_2(t)g'(t)-W_2'(t)g(t)\bigr]_0^{1/2} + \int_0^{1/2}w(t)g(t)\,dt \\
+&= -\frac{1}{2}g\!\left(\tfrac{1}{2}\right)+I_w(f) = I_w(f)-M(f),
+\end{align*}
+proving~\eqref{eq:fejer_M}. Integrating $\frac{t}{2}g''(t)$ by parts gives $\int_0^{1/2}\frac{t}{2}g''(t)\,dt = -\frac{1}{2}(g(\frac{1}{2})-g(0)) = T(f)-M(f)$, and subtracting~\eqref{eq:fejer_M} yields~\eqref{eq:fejer_T}; averaging~\eqref{eq:fejer_T} with the difference $M(f)-I_w(f)$ (i.e.\ $\frac{1}{2}(T-I_w)-\frac{1}{2}(I_w-M)=B-I_w$) yields~\eqref{eq:fejer_B}. Substituting $t=\frac{y}{2(x+y)}$ directly verifies the $\mathrm{Beta}(2,2)$ and $\mathrm{Beta}(3,3)$ Bernstein identities.
+
+\emph{(b)} Convexity ($f''\ge 0$) gives $M(f)\le\int_0^1 f\le T(f)$, while $f^{(4)}\ge 0$ and Theorem~\ref{thm:newtoncotes}(a) give $\int_0^1 f\le S(f)$. The identities $B-S=\frac{1}{6}(T-M)\ge 0$ and $T-B=\frac{1}{2}(T-M)\ge 0$ complete~\eqref{eq:four_point_chain}.
+
+\emph{(c)} Discrete convexity implies nondecreasing first differences $f(a+1)-f(a)\le f(b+1)-f(b)$ for $a\le b$, and hence the discrete secant inequality $(c-a)f(b)\le(c-b)f(a)+(b-a)f(c)$ for all integers $0\le a\le b\le c$. Applying this to $(n-j,n,n+j)$ ($1\le j\le n-1$) and $(0,n,2n)$ gives $2f(n)\le f(n-j)+f(n+j)$ and $2f(n)\le f(0)+f(2n)$; summing over $j=1,\dots,n-1$ with weight $2$ plus the midpoint $2f(n)$ and endpoints $f(0)+f(2n)$ yields $4nf(n)\le J_n(f)$. Similarly, applying the secant inequality to $(0,j,n)$ and $(n,n+j,2n)$ ($1\le j\le n-1$) yields
+\[
+n\bigl(f(j)+f(n+j)\bigr) \;\le\; (n-j)f(0) + n\,f(n) + j\,f(2n).
+\]
+Summing over $j=1,\dots,n-1$ (using $2\sum_{j=1}^{n-1} j = n(n-1)$) and multiplying by $2$ gives $2n\sum_{j=1}^{n-1}(f(j)+f(n+j)) \le n(n-1)(f(0)+2f(n)+f(2n))$. Adding $n(f(0)+2f(n)+f(2n))$ to both sides and dividing by $n>0$ yields $J_n(f)\le n(f(0)+2f(n)+f(2n))$. Finally, $2f(n)\le f(0)+f(2n)$ gives $n(f(0)+2f(n)+f(2n))\le 2n(f(0)+f(2n))$.
+\end{proof}
+
+\section{Formal Machine-Checked Verification and Scope Boundary}
+\label{sec:verification}
+
+Every algebraic identity, SOS decomposition, homogeneous Bernstein certificate, and arbitrary-$N$ discrete structural induction in Theorems~\ref{thm:ostrowski}--\ref{thm:fejer} is verified through three independent layers:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Standalone Zero-Mathlib Lean~4.36.0 Formalization:} \code{lean/QuadraturePeanoGrussEuler.lean} contains 26 public theorems compiled under \texttt{-DwarningAsError=true} with \texttt{0 sorry}, zero external library imports, zero unused hypotheses, and zero dead private lemmas. Running \code{lake env lean AuditAxioms.lean} confirms 1:1 that all 26 theorems depend exclusively on Lean~4 core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) or zero axioms. Table~\ref{tab:lean_map} records the complete 1:1 mapping.
+\item \textbf{AST-Audited Zero-Float SymPy Verifier and \texttt{pytest} Suite:} \code{scripts/verify_zero_float.py} passes its own AST audit (\texttt{ZERO\_FLOAT\_AST\_CLEAN}: 0 float literals, 0 \texttt{float()} calls, 0 \texttt{evalf()} calls) and symbolically verifies all Peano integrals, Bernstein expansions, Iyengar polynomial deficits, finite-$N$ Bhatia--Davis/Lagrange/\v{C}eby\v{s}ev identities, Bernoulli polynomial factorizations through $2k=8$, and $\mathrm{Beta}(2,2)$/$\mathrm{Beta}(3,3)$ Peano representations. The 6-test suite \code{tests/test_quadrature_geometry.py} additionally exhaustively checks the sharp finite-$N$ Popoviciu bound over $\{0,1,2\}^N$ ($N=2,3,4,5$) and tests the discrete convex chain~\eqref{eq:disc_hhb} across three convex families for $n=1,\dots,8$.
+\item \textbf{30-Digit \texttt{mpmath} Coordinate Audit:} \code{scripts/compute_fig1_coords.py} generates all coordinates in Figure~\ref{fig:peano_bernoulli} at 30-digit precision directly from the exact closed-form formulas of Theorems~\ref{thm:ostrowski} and~\ref{thm:eulermaclaurin}.
+\end{enumerate}
+
+\begin{remark}[Scope and Verification Boundary]
+To keep the Lean~4 kernel completely self-contained without Mathlib, all 26 Lean~4.36.0 theorems are formalized over exact cleared-denominator integer arithmetic (\texttt{Int}/\texttt{Nat}) and exact structural list/sum inductions. The lift from cleared-denominator integer inequalities on $(p,q)\in\Z\times\Z_{>0}$ (or homogeneous Bernstein coordinates $(x,y)\in\Z_{\ge 0}^2$) to rational numbers $\Q$ is immediate by positive denominator scaling, and extends to $\R$ by polynomial continuity and homogeneity; similarly, the continuous integration-by-parts steps connecting the certified Peano and Bernoulli kernels to $W^{r,1}([0,1])$ integrands are proved analytically in Sections~\ref{sec:ostrowski}--\ref{sec:fejer} and symbolically verified on polynomial test families in \code{scripts/verify_zero_float.py}. By contrast, the discrete arbitrary-$N$ theorems (Theorems~13--18 and~26 in Table~\ref{tab:lean_map}) are machine-checked directly for \emph{all} $N\in\N$ (resp.\ $n\ge 1$) by full structural induction inside Lean~4.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Complete 1:1 alignment of all 26 standalone zero-Mathlib Lean~4.36.0 theorems in \texttt{lean/QuadraturePeanoGrussEuler.lean} (audited in \texttt{lean/AuditAxioms.lean}) with Sections~\ref{sec:ostrowski}--\ref{sec:fejer}.}
+\label{tab:lean_map}
+\begin{tabular}{@{}r >{\raggedright\arraybackslash}p{4.8cm} c >{\raggedright\arraybackslash}p{8.6cm}@{}}
+\toprule
+\# & Lean~4 Theorem Identifier & Sec. & Exact Machine-Checked Mathematical Content \\
+\midrule
+1 & \code{ostrowski_order1_l1_l2_min} & \ref{sec:ostrowski} & Order-1 SOS identities for $\|K_{1,\theta}\|_1$ and $\|K_{1,\theta}\|_2^2$; Bullen $\theta=\frac{1}{2}$ minimum \\
+2 & \code{ostrowski_order2_sign_dichotomy} & \ref{sec:ostrowski} & Order-2 Peano sign-definiteness dichotomy ($\theta\ge\frac{1}{2}$, $\theta\le 0$, $\theta=\frac{1}{3}$) \\
+3 & \code{ostrowski_order2_l2_min_three_eighths} & \ref{sec:ostrowski} & Exact SOS identity for $\|K_{2,\theta}\|_2^2$; unique $\theta=\frac{3}{8}$ minimum ($\frac{1}{5120}<\frac{1}{4320}<\frac{1}{1920}$) \\
+4 & \code{ostrowski_order2_l1_optimal_comparison} & \ref{sec:ostrowski} & Strict rationalized ordering of all six order-2 $L^1$ constants ($114^2<2\cdot 81^2$) \\
+5 & \code{ostrowski_five_threshold_strict_ordering} & \ref{sec:ostrowski} & Strict ordering $0<\frac{1}{3}<\frac{\sqrt{2}}{4}<\frac{3}{8}<\frac{1}{2}<1$ via cleared squares \\
+6 & \code{iyengar_lipschitz_gap_identity} & \ref{sec:ostrowski} & Iyengar (1938) quadratic shrinkage factorization $0\le (LM)^2-(f_b-f_a)^2\le(LM)^2$ \\
+7 & \code{simpson_peano_k4_nonneg} & \ref{sec:newtoncotes} & Simpson kernel nonnegativity $p^3(2q-3p)\ge 0$ on $[0,\frac{1}{2}]$ \\
+8 & \code{three_eighths_peano_k4_nonneg} & \ref{sec:newtoncotes} & $3/8$-Simpson positivity on $[0,\frac{1}{3}]$ and strict lower bound $\ge\frac{1}{5184}$ on $[\frac{1}{3},\frac{2}{3}]$ \\
+9 & \code{milne_peano_k4_nonpos_bernstein} & \ref{sec:newtoncotes} & Milne open-rule degree-4 Bernstein certificate $(3,24,72,64,16)$ on $[\frac{1}{4},\frac{1}{2}]$ \\
+10 & \code{boole_peano_k6_nonneg_bernstein} & \ref{sec:newtoncotes} & Boole $[0,\frac{1}{4}]$ check and degree-6 Bernstein certificate $(13,128,500,960,880,384,64)$ \\
+11 & \code{hermite_simpson_peano_k6_nonpos} & \ref{sec:newtoncotes} & Hermite-Corrected Simpson SOS negativity $10(10p^2-14pq+5q^2)=(10p-7q)^2+q^2>0$ \\
+12 & \code{hermite_simpson_degree5_exactness} & \ref{sec:newtoncotes} & Exact degree-$0..5$ reproduction for $Q_{\mathrm{CS}}$ and degree-6 constant $-\frac{1}{604800}$ \\
+13 & \code{bhatia_davis_finite_deficit_identity} & \ref{sec:gruss} & All-$N$ structural induction for finite-$N$ Bhatia--Davis variance deficit~\eqref{eq:bhatiadavis} \\
+14 & \code{lagrange_covariance_deficit_identity} & \ref{sec:gruss} & All-$N$ structural induction for Lagrange--Cauchy--Schwarz covariance deficit~\eqref{eq:lagrange_cov} \\
+15 & \code{popoviciu_vertex_convexity_step} & \ref{sec:gruss} & Exact 1-coordinate variance vertex-convexity deficit~\eqref{eq:vertex_conv} for arbitrary $N\ge 1$ \\
+16 & \code{popoviciu_sharp_even_odd_variance} & \ref{sec:gruss} & All-$N$ structural induction for sharp even/odd Popoviciu variance bound~\eqref{eq:popoviciu_sharp} \\
+17 & \code{gruss_sharp_even_odd_covariance} & \ref{sec:gruss} & All-$N$ proof of sharp even/odd discrete Gr\"uss covariance law~\eqref{eq:gruss_sharp} \\
+18 & \code{chebyshev_comonotonic_deficit_identity} & \ref{sec:gruss} & All-$N$ structural induction for discrete \v{C}eby\v{s}ev identity~\eqref{eq:chebyshev_id} \\
+19 & \code{bernoulli_trapezoid_kernels_positive_w} & \ref{sec:eulermaclaurin} & Exact $w=t(1-t)$ positive factorizations of $(-1)^k(B_{2k}(t)-B_{2k})$, $2k\le 8$ \\
+20 & \code{bernoulli_midpoint_kernels_positive_w} & \ref{sec:eulermaclaurin} & Opposite-sign $(w,D)$ factorizations of $(-1)^{k-1}(B_{2k}(t)-B_{2k}(\frac{1}{2}))$, $2k\le 8$ \\
+21 & \code{euler_maclaurin_midpoint_trapezoid_ratio} & \ref{sec:eulermaclaurin} & All-$k\ge 1$ contraction $0<2^{2k-1}-1<2^{2k-1}$ and exact values for $k=1..5$ \\
+22 & \code{bernoulli_kernel_envelope_bounds} & \ref{sec:eulermaclaurin} & Sharp upper envelopes $\frac{1}{4},\frac{1}{16},\frac{3}{64},\frac{51}{768}$ via $4W\le q^2$ through $2k=8$ \\
+23 & \code{fejer_beta22_bullen_bernstein_nonneg} & \ref{sec:fejer} & $\mathrm{Beta}(2,2)$ Fej\'er--Bullen degree-4 Bernstein certificate $(0,4,12,8,1)$ and $W_2\ge 0$ \\
+24 & \code{fejer_beta33_bullen_bernstein_nonneg} & \ref{sec:fejer} & $\mathrm{Beta}(3,3)$ Fej\'er--Bullen degree-6 Bernstein certificate $(0,8,40,80,70,26,3)$ and SOS $W_2\ge 0$ \\
+25 & \code{four_point_refinement_chain_partition} & \ref{sec:fejer} & Exact $1{:}3$ partition $M\le I\le S\le B\le T$ cleared by $6$ \\
+26 & \code{discrete_convex_hermite_hadamard_bullen_chain} & \ref{sec:fejer} & All-$n\ge 1$ structural induction for discrete convex chain~\eqref{eq:disc_hhb} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Reproducibility and AI Assistance Disclosure}
+All source code, the standalone Lean~4.36.0 formalization, the zero-float SymPy verifier, and the \texttt{pytest} suite are publicly archived at \url{https://github.com/lluiseriksson/exact-quadrature-peano-ostrowski-gruss-euler-maclaurin-geometry} under the MIT license (manuscript under CC-BY-4.0). Mathematical exploration, Lean~4 proof engineering, symbolic verification, and manuscript drafting were assisted by Google Antigravity; every theorem, formal proof, and numerical certificate was independently compiled and audited by the Lean~4.36.0 kernel and zero-float SymPy verifier.
+
+\FloatBarrier
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem{Apostol1999}
+T.~M. Apostol, \emph{An elementary view of Euler's summation formula}, Amer. Math. Monthly \textbf{106} (1999), no.~5, 409--418.
+
+\bibitem{BhatiaDavis2000}
+R.~Bhatia and C.~Davis, \emph{A better bound on the variance}, Amer. Math. Monthly \textbf{107} (2000), no.~4, 353--357.
+
+\bibitem{Boole1860}
+G.~Boole, \emph{A Treatise on the Calculus of Finite Differences}, Macmillan, Cambridge, 1860.
+
+\bibitem{BrassPetras2011}
+H.~Brass and K.~Petras, \emph{Quadrature Theory: The Theory of Numerical Integration on a Compact Interval}, Mathematical Surveys and Monographs, vol.~178, American Mathematical Society, Providence, RI, 2011.
+
+\bibitem{Bullen1978}
+P.~S. Bullen, \emph{Error estimates for some elementary quadrature rules}, Univ. Beograd. Publ. Elektrotehn. Fak. Ser. Mat. Fiz. \textbf{602--623} (1978), 97--103.
+
+\bibitem{Cebysev1882}
+P.~L. \v{C}eby\v{s}ev, \emph{Sur les expressions approximatives des int\'egrales d\'efinies par les autres prises entre les m\^emes limites}, Proc. Math. Soc. Kharkov \textbf{2} (1882), 93--98 (reprinted in \emph{\OE uvres de P.~L. Tchebychef}, vol.~2, St.~Petersburg, 1907, pp.~716--719).
+
+\bibitem{CeroneDragomir2000}
+P.~Cerone and S.~S. Dragomir, \emph{Trapezoidal-type rules from an inequalities point of view}, in \emph{Handbook of Analytic-Computational Methods in Applied Mathematics} (G.~Anastassiou, ed.), Chapman \& Hall/CRC, Boca Raton, FL, 2000, pp.~65--134.
+
+\bibitem{DavisRabinowitz1984}
+P.~J. Davis and P.~Rabinowitz, \emph{Methods of Numerical Integration}, 2nd ed., Academic Press, Orlando, FL, 1984.
+
+\bibitem{DragomirAgarwal1998}
+S.~S. Dragomir and R.~P. Agarwal, \emph{Two inequalities for differentiable mappings and applications to special means of real numbers and to trapezoidal formula}, Appl. Math. Lett. \textbf{11} (1998), no.~5, 91--95.
+
+\bibitem{Euler1741}
+L.~Euler, \emph{Inventio summae cuiusque seriei ex dato termino generali}, Comment. Acad. Sci. Imp. Petropol. \textbf{8} (1736/1741), 9--22 (Enestr\"om E47; \emph{Opera Omnia}, Ser.~I, vol.~14, pp.~108--123).
+
+\bibitem{Fejer1906}
+L.~Fej\'er, \emph{\"Uber die Fourierreihen, II}, Math. Naturwiss. Anz. Ungar. Akad. Wiss. \textbf{24} (1906), 369--390.
+
+\bibitem{Gruss1935}
+G.~Gr\"uss, \emph{\"Uber das Maximum des absoluten Betrages von $\frac{1}{b-a}\int_a^b f(x)g(x)\,dx - \frac{1}{(b-a)^2}\int_a^b f(x)\,dx \int_a^b g(x)\,dx$}, Math. Z. \textbf{39} (1935), 215--226.
+
+\bibitem{Hadamard1893}
+J.~Hadamard, \emph{\'Etude sur les propri\'et\'es des fonctions enti\`eres et en particulier d'une fonction consid\'er\'ee par Riemann}, J. Math. Pures Appl. (4) \textbf{9} (1893), 171--215.
+
+\bibitem{HardyLittlewoodPolya1952}
+G.~H. Hardy, J.~E. Littlewood, and G.~P\'olya, \emph{Inequalities}, 2nd ed., Cambridge University Press, Cambridge, 1952.
+
+\bibitem{Hermite1883}
+C.~Hermite, \emph{Sur deux limites d'une int\'egrale d\'efinie}, Mathesis \textbf{3} (1883), 82--83.
+
+\bibitem{Iyengar1938}
+K.~S.~K. Iyengar, \emph{Note on an inequality}, Math. Student \textbf{6} (1938), 75--76.
+
+\bibitem{Maclaurin1742}
+C.~Maclaurin, \emph{A Treatise of Fluxions}, 2 vols., T.~W. and T.~Ruddimans, Edinburgh, 1742.
+
+\bibitem{Milne1949}
+W.~E. Milne, \emph{Numerical Calculus: Approximations, Interpolation, Finite Differences, Numerical Integration, and Curve Fitting}, Princeton University Press, Princeton, NJ, 1949.
+
+\bibitem{MitrinovicPecaricFink1991}
+D.~S. Mitrinovi\'c, J.~E. Pe\v{c}ari\'c, and A.~M. Fink, \emph{Inequalities Involving Functions and Their Integrals and Derivatives}, Mathematics and its Applications (East European Series), vol.~53, Kluwer Academic Publishers, Dordrecht, 1991.
+
+\bibitem{Ostrowski1938}
+A.~Ostrowski, \emph{\"Uber die Absolutabweichung einer differentiierbaren Funktion von ihrem Integralmittelwert}, Comment. Math. Helv. \textbf{10} (1938), 226--227.
+
+\bibitem{Peano1913}
+G.~Peano, \emph{Resto nelle formule di quadratura espresso con un integrale definito}, Atti R. Accad. Lincei Rend. Cl. Sci. Fis. Mat. Natur. (5) \textbf{22} (1913), sem.~1, 562--569.
+
+\bibitem{Popoviciu1935}
+T.~Popoviciu, \emph{Sur les \'equations alg\'ebriques ayant toutes leurs racines r\'eelles}, Mathematica (Cluj) \textbf{9} (1935), 129--145.
+
+\end{thebibliography}
+}
+
+\end{document}

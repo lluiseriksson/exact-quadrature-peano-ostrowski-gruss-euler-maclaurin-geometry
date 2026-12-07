@@ -1,0 +1,34 @@
+import QuadraturePeanoGrussEuler
+
+/-!
+# Strict 1:1 Axiom Audit for All 26 Public Theorems of `QuadraturePeanoGrussEuler`
+Verifies every theorem depends exclusively on Lean 4 core axioms (`propext`, `Classical.choice`,
+`Quot.sound`) or zero axioms — zero `sorryAx`, zero custom axioms.
+-/
+
+#print axioms QuadraturePeanoGrussEuler.ostrowski_order1_l1_l2_min
+#print axioms QuadraturePeanoGrussEuler.ostrowski_order2_sign_dichotomy
+#print axioms QuadraturePeanoGrussEuler.ostrowski_order2_l2_min_three_eighths
+#print axioms QuadraturePeanoGrussEuler.ostrowski_order2_l1_optimal_comparison
+#print axioms QuadraturePeanoGrussEuler.ostrowski_five_threshold_strict_ordering
+#print axioms QuadraturePeanoGrussEuler.iyengar_lipschitz_gap_identity
+#print axioms QuadraturePeanoGrussEuler.simpson_peano_k4_nonneg
+#print axioms QuadraturePeanoGrussEuler.three_eighths_peano_k4_nonneg
+#print axioms QuadraturePeanoGrussEuler.milne_peano_k4_nonpos_bernstein
+#print axioms QuadraturePeanoGrussEuler.boole_peano_k6_nonneg_bernstein
+#print axioms QuadraturePeanoGrussEuler.hermite_simpson_peano_k6_nonpos
+#print axioms QuadraturePeanoGrussEuler.hermite_simpson_degree5_exactness
+#print axioms QuadraturePeanoGrussEuler.bhatia_davis_finite_deficit_identity
+#print axioms QuadraturePeanoGrussEuler.lagrange_covariance_deficit_identity
+#print axioms QuadraturePeanoGrussEuler.popoviciu_vertex_convexity_step
+#print axioms QuadraturePeanoGrussEuler.popoviciu_sharp_even_odd_variance
+#print axioms QuadraturePeanoGrussEuler.gruss_sharp_even_odd_covariance
+#print axioms QuadraturePeanoGrussEuler.chebyshev_comonotonic_deficit_identity
+#print axioms QuadraturePeanoGrussEuler.bernoulli_trapezoid_kernels_positive_w
+#print axioms QuadraturePeanoGrussEuler.bernoulli_midpoint_kernels_positive_w
+#print axioms QuadraturePeanoGrussEuler.euler_maclaurin_midpoint_trapezoid_ratio
+#print axioms QuadraturePeanoGrussEuler.bernoulli_kernel_envelope_bounds
+#print axioms QuadraturePeanoGrussEuler.fejer_beta22_bullen_bernstein_nonneg
+#print axioms QuadraturePeanoGrussEuler.fejer_beta33_bullen_bernstein_nonneg
+#print axioms QuadraturePeanoGrussEuler.four_point_refinement_chain_partition
+#print axioms QuadraturePeanoGrussEuler.discrete_convex_hermite_hadamard_bullen_chain

@@ -1,0 +1,7 @@
+name = "quadrature-peano-gruss-euler"
+version = "1.0.0"
+defaultTargets = ["QuadraturePeanoGrussEuler"]
+
+[[lean_lib]]
+name = "QuadraturePeanoGrussEuler"
+moreLeanArgs = ["-DwarningAsError=true"]
